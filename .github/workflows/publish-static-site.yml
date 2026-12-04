@@ -1,0 +1,66 @@
+name: Publish AB Digital static site
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full 40-character commit SHA from develop
+        required: true
+        type: string
+      mode:
+        description: Check only, or explicitly request publication
+        required: true
+        default: check
+        type: choice
+        options:
+          - check
+          - publish
+permissions: {}
+concurrency:
+  group: ab-digital-static-publish
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Validate the selected site revision
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_SHA: ${{ inputs.commit }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$SITE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          tip="$(gh api "repos/$REPO/git/ref/heads/develop" --jq .object.sha)"
+          [[ "$tip" == "$SITE_SHA" ]] || { echo "Select the current develop tip ($tip)."; exit 1; }
+          echo "Validated develop revision $SITE_SHA. This check does not publish."
+  publish:
+    if: inputs.mode == 'publish' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Move the production request ref forward
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_SHA: ${{ inputs.commit }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$SITE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          tip="$(gh api "repos/$REPO/git/ref/heads/develop" --jq .object.sha)"
+          [[ "$tip" == "$SITE_SHA" ]] || { echo "Develop changed; request publication again."; exit 1; }
+          exists="$(gh api "repos/$REPO/git/matching-refs/heads/site-production" --jq 'any(.[]; .ref == "refs/heads/site-production")')"
+          if [[ "$exists" == true ]]; then
+            gh api --method PATCH "repos/$REPO/git/refs/heads/site-production" -f sha="$SITE_SHA" -F force=false --silent
+          else
+            gh api --method POST "repos/$REPO/git/refs" -f ref='refs/heads/site-production' -f sha="$SITE_SHA" --silent
+          fi
+          echo "Requested $SITE_SHA. VPS publication is asynchronous; this is not a deployment confirmation."
