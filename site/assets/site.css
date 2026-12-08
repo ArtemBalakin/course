@@ -360,6 +360,18 @@ body[data-page="course"],body[data-page="checkout"]{background:var(--d-bg);color
 @media(max-width:1150px){.solution-showcase-sabina{grid-template-columns:minmax(0,1fr) 50%;min-height:620px}.solution-showcase-sabina .solution-phone{width:248px}}
 @media(max-width:760px){.solution-showcase-sabina{grid-template-columns:1fr}.solution-showcase-sabina .solution-case-visual{height:600px}.solution-showcase-sabina .solution-phones{min-height:0;max-width:520px}.solution-showcase-sabina .solution-phone{width:248px}.solution-showcase-sabina .solution-phone-rear{left:2%}.solution-showcase-sabina .solution-phone-front{right:2%}}
 @media(max-width:600px){.solution-showcase-sabina .solution-case-visual{height:470px}.solution-showcase-sabina .solution-phone{width:186px}.solution-showcase-sabina .solution-phone-rear{left:4%}.solution-showcase-sabina .solution-phone-front{right:0}}
+.solution-showcase-speakup{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 50%;min-height:650px}
+.solution-showcase-speakup .solution-case-content h3 em{color:#ffc37a}
+.solution-showcase-speakup .solution-case-visual{background:radial-gradient(circle at 82% 18%,#b5452f 0,#6a2420 42%,#10232d 90%)}
+.solution-showcase-speakup .solution-phones{max-width:580px;min-height:600px}
+.solution-showcase-speakup .solution-phone{width:276px}
+.solution-showcase-speakup .solution-phone-rear{left:3%;transform:translateY(-48%) rotate(-6deg) scale(.9)}
+.solution-showcase-speakup .solution-phone-front{right:3%;transform:translateY(-50%)}
+.solution-showcase-speakup .solution-phone-rear:hover,.solution-showcase-speakup .solution-phone-rear:focus-visible{transform:translateY(-50%) rotate(0) scale(.95)}
+.solution-showcase-speakup .solution-phone-front:hover,.solution-showcase-speakup .solution-phone-front:focus-visible{transform:translateY(-51.5%) scale(1.02)}
+@media(max-width:1150px){.solution-showcase-speakup{grid-template-columns:minmax(0,1fr) 50%;min-height:620px}.solution-showcase-speakup .solution-phone{width:248px}}
+@media(max-width:760px){.solution-showcase-speakup{grid-template-columns:1fr}.solution-showcase-speakup .solution-case-visual{height:600px}.solution-showcase-speakup .solution-phones{min-height:0;max-width:520px}.solution-showcase-speakup .solution-phone{width:248px}.solution-showcase-speakup .solution-phone-rear{left:2%}.solution-showcase-speakup .solution-phone-front{right:2%}}
+@media(max-width:600px){.solution-showcase-speakup .solution-case-visual{height:470px}.solution-showcase-speakup .solution-phone{width:186px}.solution-showcase-speakup .solution-phone-rear{left:4%}.solution-showcase-speakup .solution-phone-front{right:0}}
 
 
 /* AB/digital hero: subtle, accessible kinetic system diagram. */

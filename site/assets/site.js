@@ -146,6 +146,14 @@
         ['Модуль 3 · Хореография','/assets/portfolio/iphone/sabina-module3.webp'],
         ['Тарифы и старт потока','/assets/portfolio/iphone/sabina-tariffs.webp'],
         ['Мой курс и прогресс','/assets/portfolio/iphone/sabina-course.webp']
+      ]},
+      speakup:{title:'SpeakUp Chinese',source:'https://speak-up.kz/',sourceLabel:'Сайт школы ↗',screens:[
+        ['Меню преподавателя','/assets/portfolio/iphone/speakup-admin-menu.webp'],
+        ['Отметка урока','/assets/portfolio/iphone/speakup-mark-lesson.webp'],
+        ['Расписание ученика','/assets/portfolio/iphone/speakup-student-schedule.webp'],
+        ['Оплата пакета по курсу ЦБ','/assets/portfolio/iphone/speakup-student-payment.webp'],
+        ['Проверка чека','/assets/portfolio/iphone/speakup-receipt.webp'],
+        ['Отчёт за месяц','/assets/portfolio/iphone/speakup-report.webp']
       ]}
     };
     const viewerHeading=showcaseDialog.querySelector('#portfolio-viewer-heading');

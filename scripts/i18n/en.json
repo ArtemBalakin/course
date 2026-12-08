@@ -237,5 +237,22 @@
   "Latina Solo — модуль 2, базовые движения": "Latina Solo — module 2, basic moves",
   "Модуль 2 · Базовые движения": "Module 2 · Basic moves",
   "Модуль 3 · Хореография": "Module 3 · Choreography",
-  "Тарифы и старт потока": "Plans and cohort start"
+  "Тарифы и старт потока": "Plans and cohort start",
+  "УЧЁТ ЗАНЯТИЙ И ОПЛАТ": "LESSONS & PAYMENTS",
+  "Школа китайского.": "A Chinese language school.",
+  "Уроки и оплаты в Telegram.": "Lessons and payments in Telegram.",
+  "Группы с разным расписанием, отмены и переносы, оплата в юанях и рублях — раньше всё это вели вручную в таблице.": "Groups on different schedules, cancellations and reschedules, payments in yuan and roubles — all of it used to be tracked by hand in a spreadsheet.",
+  "Разработали бота для преподавателя и учеников: расписание и напоминания, отметка уроков, пакеты занятий, оплата в рублях по курсу ЦБ, проверка чеков и отчёт за месяц в Excel.": "We built a bot for the teacher and students: schedules and reminders, lesson check-off, lesson packages, rouble payments at the central bank rate, receipt review and a monthly Excel report.",
+  "Смотреть 6 экранов": "Explore 6 screens",
+  "Сайт школы ↗": "School website ↗",
+  "Открыть галерею: SpeakUp Chinese — оплата пакета по курсу ЦБ": "Open SpeakUp Chinese gallery: package payment at the central bank rate",
+  "SpeakUp Chinese — оплата пакета по курсу ЦБ": "SpeakUp Chinese — package payment at the central bank rate",
+  "Открыть галерею: SpeakUp Chinese — отметка урока преподавателем": "Open SpeakUp Chinese gallery: teacher checks off a lesson",
+  "SpeakUp Chinese — отметка урока преподавателем": "SpeakUp Chinese — teacher checks off a lesson",
+  "Меню преподавателя": "Teacher menu",
+  "Отметка урока": "Lesson check-off",
+  "Расписание ученика": "Student schedule",
+  "Оплата пакета по курсу ЦБ": "Package payment at the central bank rate",
+  "Проверка чека": "Receipt review",
+  "Отчёт за месяц": "Monthly report"
 }
