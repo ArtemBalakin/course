@@ -12,6 +12,8 @@ const domain='https://ab-digital.kz';
 const ogImage=domain+'/assets/og-image.png';
 const ogImageAlt='AB/digital: Telegram bots, Mini Apps, websites';
 const email='admin@ab-digital.kz';
+const phone='+77078360420';
+const googleProfile='https://www.google.com/maps/place/?q=place_id:ChIJ22D5cHXeK4ER3dkQrWESt84'; // карточка компании в Google
 const locales={
  ru:{lang:'ru',path:'/',title:'Разработка Telegram-ботов, Mini Apps и сайтов в Алматы | AB/digital',
   description:'Разрабатываем Telegram-ботов, Mini Apps, сайты и backend-системы для бизнеса в Алматы и Казахстане. Дизайн, интеграции, запуск и поддержка.',
@@ -45,12 +47,13 @@ function headMetadata(locale){
   const links=Object.values(locales).map(l=>'<link rel="alternate" hreflang="'+l.lang+'" href="'+domain+l.path+'">').join('')+
     '<link rel="alternate" hreflang="x-default" href="'+domain+'/">';
   const organization={
-    '@context':'https://schema.org','@type':'Organization','@id':domain+'/#organization',
-    name:'AB/digital',url:domain+'/',description:locale.description,email,
+    '@context':'https://schema.org','@type':['Organization','ProfessionalService'],'@id':domain+'/#organization',
+    name:'AB/digital',url:domain+'/',description:locale.description,email,telephone:phone,
+    address:{'@type':'PostalAddress',addressLocality:'Almaty',addressCountry:'KZ'},hasMap:googleProfile,
     areaServed:[{'@type':'Country',name:'Kazakhstan'},{'@type':'City',name:'Almaty'}],
     availableLanguage:['ru','kk','en'],
-    sameAs:['https://github.com/ArtemBalakin'],
-    contactPoint:[{'@type':'ContactPoint',contactType:'sales',url:'https://t.me/ArtemBalakin',email}]
+    sameAs:[googleProfile,'https://github.com/ArtemBalakin'],
+    contactPoint:[{'@type':'ContactPoint',contactType:'sales',url:'https://t.me/ArtemBalakin',email,telephone:phone}]
   };
   const website={'@context':'https://schema.org','@type':'WebSite','@id':u+'#website',
     name:'AB/digital',url:u,inLanguage:locale.lang,description:locale.description,publisher:{'@id':domain+'/#organization'}};
