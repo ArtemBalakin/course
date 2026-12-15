@@ -26,9 +26,9 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const attr = s => esc(s).replace(/"/g, '&quot;');
 
 const UI = {
-  ru: { home: 'Главная', skip: 'К содержанию', estimate: 'Получить оценку в Telegram', write: 'Написать в Telegram', others: 'Другие услуги', faq: 'Вопросы перед заказом', how: 'Как мы работаем', switchTitle: 'Язык сайта', privacy: 'Политика конфиденциальности', eyebrow: 'АЛМАТЫ · КАЗАХСТАН · УДАЛЁННО', kicker: 'AB/DIGITAL · КАЗАХСТАН', topBots: 'Обсудить бота', topProject: 'Обсудить проект', names: { 'telegram-bots': 'Разработка Telegram-ботов на заказ', 'telegram-mini-apps': 'Разработка Telegram Mini Apps для бизнеса', 'website-development': 'Создание сайтов на заказ' } },
-  kk: { home: 'Басты бет', skip: 'Мазмұнға өту', estimate: 'Telegram арқылы бағалау алу', write: 'Telegram-ға жазу', others: 'Басқа қызметтер', faq: 'Тапсырыс алдындағы сұрақтар', how: 'Біз қалай жұмыс істейміз', switchTitle: 'Сайт тілі', privacy: '', eyebrow: 'АЛМАТЫ · ҚАЗАҚСТАН · ҚАШЫҚТАН', kicker: 'AB/DIGITAL · ҚАЗАҚСТАН', topBots: 'Ботты талқылау', topProject: 'Жобаны талқылау', names: { 'telegram-bots': 'Тапсырыс бойынша Telegram-бот әзірлеу', 'telegram-mini-apps': 'Бизнеске арналған Telegram Mini App әзірлеу', 'website-development': 'Тапсырыс бойынша сайт жасау' } },
-  en: { home: 'Home', skip: 'Skip to content', estimate: 'Get an estimate on Telegram', write: 'Message us on Telegram', others: 'Other services', faq: 'Questions before you order', how: 'How we work', switchTitle: 'Site language', privacy: '', eyebrow: 'ALMATY · KAZAKHSTAN · REMOTE', kicker: 'AB/DIGITAL · KAZAKHSTAN', topBots: 'Discuss a bot', topProject: 'Discuss a project', names: { 'telegram-bots': 'Custom Telegram bot development', 'telegram-mini-apps': 'Telegram Mini App development for business', 'website-development': 'Custom website development' } },
+  ru: { home: 'Главная', skip: 'К содержанию', estimate: 'Получить оценку в Telegram', write: 'Написать в Telegram', others: 'Другие услуги', faq: 'Частые вопросы', how: 'Как мы работаем', switchTitle: 'Язык сайта', privacy: 'Политика конфиденциальности', eyebrow: 'АЛМАТЫ · КАЗАХСТАН · УДАЛЁННО', kicker: 'AB/DIGITAL · КАЗАХСТАН', topBots: 'Обсудить бота', topProject: 'Обсудить проект', names: { 'telegram-bots': 'Разработка Telegram-ботов на заказ', 'telegram-mini-apps': 'Разработка Telegram Mini Apps для бизнеса', 'website-development': 'Создание сайтов на заказ' } },
+  kk: { home: 'Басты бет', skip: 'Мазмұнға өту', estimate: 'Telegram арқылы бағалау алу', write: 'Telegram-ға жазу', others: 'Басқа қызметтер', faq: 'Жиі қойылатын сұрақтар', how: 'Біз қалай жұмыс істейміз', switchTitle: 'Сайт тілі', privacy: '', eyebrow: 'АЛМАТЫ · ҚАЗАҚСТАН · ҚАШЫҚТАН', kicker: 'AB/DIGITAL · ҚАЗАҚСТАН', topBots: 'Ботты талқылау', topProject: 'Жобаны талқылау', names: { 'telegram-bots': 'Тапсырыс бойынша Telegram-бот әзірлеу', 'telegram-mini-apps': 'Бизнеске арналған Telegram Mini App әзірлеу', 'website-development': 'Тапсырыс бойынша сайт жасау' } },
+  en: { home: 'Home', skip: 'Skip to content', estimate: 'Get an estimate on Telegram', write: 'Message us on Telegram', others: 'Other services', faq: 'Frequently asked questions', how: 'How we work', switchTitle: 'Site language', privacy: '', eyebrow: 'ALMATY · KAZAKHSTAN · REMOTE', kicker: 'AB/DIGITAL · KAZAKHSTAN', topBots: 'Discuss a bot', topProject: 'Discuss a project', names: { 'telegram-bots': 'Custom Telegram bot development', 'telegram-mini-apps': 'Telegram Mini App development for business', 'website-development': 'Custom website development' } },
 };
 
 const kkFont = lang => lang === 'kk' ? '<link rel="stylesheet" href="/assets/sabina-kk-font.css?v=20261035">' : '';
@@ -73,7 +73,7 @@ const sites = {
       ['Вы работаете с компаниями из других стран?', 'Да. Работаем удалённо с компаниями из Казахстана, России и других стран. Задачу обсуждаем в Telegram или по телефону, сайт запускаем на вашем домене.'],
       ['Сколько стоит поддержка после запуска?', 'Зависит от объёма: правки контента, обновления, мониторинг, новые страницы. Её обсуждаем отдельно и фиксируем заранее, чтобы расходы после запуска не были сюрпризом.'],
     ],
-    contactH: 'Обсудим ваш проект', contactP: 'Расскажите о задаче и нужном результате. Поможем определить подходящий формат и объём разработки.',
+    contactH: 'Обсудим ваш проект', contactP: 'Расскажите о задаче и нужном результате.\nПоможем определить подходящий формат и объём разработки.',
   },
   kk: {
     title: 'Алматыда сайт жасау: 250 000 ₸-ден | AB/digital',
@@ -107,7 +107,7 @@ const sites = {
       ['Басқа елдердегі компаниялармен жұмыс істейсіздер ме?', 'Иә. Қазақстан, Ресей және басқа елдердегі компаниялармен қашықтан жұмыс істейміз. Міндетті Telegram-да немесе телефон арқылы талқылаймыз, сайтты өз доменіңізде іске қосамыз.'],
       ['Іске қосқаннан кейінгі қолдау қанша тұрады?', 'Көлемге байланысты: мазмұнды түзету, жаңарту, мониторинг, жаңа беттер. Оны бөлек талқылап, алдын ала бекітеміз, сондықтан іске қосқаннан кейінгі шығын күтпеген жағдай болмайды.'],
     ],
-    contactH: 'Жобаңызды талқылайық', contactP: 'Міндет пен қажетті нәтиже туралы айтып беріңіз. Қолайлы формат пен әзірлеу көлемін анықтауға көмектесеміз.',
+    contactH: 'Жобаңызды талқылайық', contactP: 'Міндет пен қажетті нәтиже туралы айтып беріңіз.\nҚолайлы формат пен әзірлеу көлемін анықтауға көмектесеміз.',
   },
   en: {
     title: 'Website Development in Almaty: from 250,000 ₸ | AB/digital',
@@ -141,7 +141,7 @@ const sites = {
       ['Do you work with companies from other countries?', 'Yes. We work remotely with companies from Kazakhstan, Russia and other countries. We discuss the task on Telegram or by phone and launch the website on your domain.'],
       ['How much does support after launch cost?', 'It depends on the scope: content edits, updates, monitoring, new pages. We discuss it separately and fix it in advance so costs after launch are not a surprise.'],
     ],
-    contactH: 'Let us discuss your project', contactP: 'Tell us about the task and the result you need. We will help you choose the right format and scope.',
+    contactH: 'Let us discuss your project', contactP: 'Tell us about the task and the result you need.\nWe will help you choose the right format and scope.',
   },
 };
 
@@ -168,7 +168,7 @@ const mini = {
       ['Можно подключить оплату и внешние системы?', 'Да, если выбранный сервис предоставляет способ подключения. Оплату, CRM и учётные системы проверяем до начала работ. Комиссии и услуги внешних сервисов в стоимость разработки не входят.'],
       ['Что подготовить для оценки?', 'Расскажите, кто пользуется приложением, какие действия нужны и что должно получиться. Приложите примеры экранов или процессов, укажите системы для подключения, желаемый срок и бюджет.'],
     ],
-    contactH: 'Обсудим ваш проект', contactP: 'Расскажите, кто будет пользоваться приложением и что оно должно делать. По описанию определим первую версию и назовём стоимость.',
+    contactH: 'Обсудим ваш проект', contactP: 'Расскажите, кто будет пользоваться приложением и что оно должно делать.\nПо описанию определим первую версию и назовём стоимость.',
   },
   kk: {
     title: 'Қазақстанда Telegram Mini App әзірлеу 500 000 ₸-ден | AB/digital',
@@ -191,7 +191,7 @@ const mini = {
       ['Төлем мен сыртқы жүйелерді қосуға бола ма?', 'Иә, егер таңдалған сервис қосылу тәсілін берсе. Төлемді, CRM мен есеп жүйелерін жұмыс басталғанға дейін тексереміз. Сыртқы жүйелердің комиссиялары мен қызметтері әзірлеу құнына кірмейді.'],
       ['Бағалау үшін не дайындау керек?', 'Қосымшаны кім қолданатынын, қандай әрекеттер керек екенін және нәтиже қандай болуы тиіс екенін айтып беріңіз. Экрандар немесе процестер мысалдарын қосыңыз, қосылатын жүйелерді, қалаған мерзім мен бюджетті көрсетіңіз.'],
     ],
-    contactH: 'Жобаңызды талқылайық', contactP: 'Қосымшаны кім қолданатынын және ол не істеуі керек екенін жазыңыз. Сипаттама бойынша бірінші нұсқаны анықтап, бағаны атаймыз.',
+    contactH: 'Жобаңызды талқылайық', contactP: 'Қосымшаны кім қолданатынын және ол не істеуі керек екенін жазыңыз.\nСипаттама бойынша бірінші нұсқаны анықтап, бағаны атаймыз.',
   },
   en: {
     title: 'Telegram Mini App Development in Kazakhstan from 500,000 ₸ | AB/digital',
@@ -214,7 +214,7 @@ const mini = {
       ['Can you connect payments and external systems?', 'Yes, if the chosen service provides a way to connect. We check payments, CRM and accounting systems before work starts. Fees and services of external systems are not included in the development price.'],
       ['What should I prepare for an estimate?', 'Tell us who will use the app, which actions are needed and what the result should be. Attach examples of screens or processes, name the systems to connect, and give the desired deadline and budget.'],
     ],
-    contactH: 'Let us discuss your project', contactP: 'Tell us who will use the app and what it should do. From your description we will define the first version and give a price.',
+    contactH: 'Let us discuss your project', contactP: 'Tell us who will use the app and what it should do.\nFrom your description we will define the first version and give a price.',
   },
 };
 
@@ -259,7 +259,7 @@ const bots = {
       ['Кому останутся код и доступы?', 'Исходный код, инструкции и доступы мы передаём вам. Бота и размещение можно оформить на ваши аккаунты, чтобы вы сами контролировали сервис.'],
       ['Можно доработать уже существующего бота?', 'Да, после изучения исходного кода, размещения и интеграций. Сначала определяем, что можно сохранить и что менять, затем оцениваем доработку.'],
     ],
-    contactH: 'Расскажите, что сейчас<br>делаете вручную', contactP: 'Напишите, кто будет пользоваться ботом и какие шаги нужно автоматизировать. По описанию мы определим первую версию и назовём стоимость.', contactLink: 'Оставить заявку на сайте',
+    contactH: 'Расскажите, что сейчас<br>делаете вручную', contactP: 'Напишите, кто будет пользоваться ботом и какие шаги нужно автоматизировать.\nПо описанию мы определим первую версию и назовём стоимость.', contactLink: 'Оставить заявку на сайте',
   },
   kk: {
     title: 'Қазақстанда Telegram-бот әзірлеу 70 000 ₸-ден | AB/digital',
@@ -300,7 +300,7 @@ const bots = {
       ['Код пен қолжетімділіктер кімде қалады?', 'Бастапқы код, нұсқаулықтар мен қолжетімділіктерді біз сізге береміз. Ботты және орналастыруды сіздің аккаунттарыңызға рәсімдеуге болады, сонда сервисті өзіңіз бақылайсыз.'],
       ['Бұрыннан бар ботты жетілдіруге бола ма?', 'Иә, бастапқы кодты, орналастыруды және интеграцияларды зерттегеннен кейін. Алдымен нені сақтауға және нені өзгертуге болатынын анықтаймыз, содан кейін жетілдіруді бағалаймыз.'],
     ],
-    contactH: 'Қазір қолмен<br>не істейтініңізді айтыңыз', contactP: 'Ботты кім қолданатынын және қандай қадамдарды автоматтандыру керектігін жазыңыз. Сипаттама бойынша бірінші нұсқаны анықтап, бағаны атаймыз.', contactLink: 'Сайтта өтінім қалдыру',
+    contactH: 'Қазір қолмен<br>не істейтініңізді айтыңыз', contactP: 'Ботты кім қолданатынын және қандай қадамдарды автоматтандыру керектігін жазыңыз.\nСипаттама бойынша бірінші нұсқаны анықтап, бағаны атаймыз.', contactLink: 'Сайтта өтінім қалдыру',
   },
   en: {
     title: 'Telegram Bot Development in Kazakhstan from 70,000 ₸ | AB/digital',
@@ -341,7 +341,7 @@ const bots = {
       ['Who keeps the code and access?', 'We hand over the source code, instructions and access to you. The bot and hosting can be registered under your accounts so you stay in control of the service.'],
       ['Can you improve an existing bot?', 'Yes, after studying the source code, hosting and integrations. First we decide what can be kept and what has to change, then we estimate the work.'],
     ],
-    contactH: 'Tell us what you do<br>by hand now', contactP: 'Write who will use the bot and which steps need automating. From your description we will define the first version and give a price.', contactLink: 'Leave a request on the site',
+    contactH: 'Tell us what you do<br>by hand now', contactP: 'Write who will use the bot and which steps need automating.\nFrom your description we will define the first version and give a price.', contactLink: 'Leave a request on the site',
   },
 };
 
@@ -400,7 +400,7 @@ function servicePage(lang, slug, c, kind) {
   const secIds = kind === 'sites' ? ['#kinds', '#included', '#examples', '#process', '#faq'] : ['#tasks', '#example', '#included', '#process', '#faq'];
   const sections = secIds.map((id, i) => [id, SECTIONS[kind === 'sites' ? 'sites' : 'apps'][lang][i]]);
   return pageHead(lang, slug, c.title, c.desc, c.ogTitle, css, null, c.faqList, h1, null, offers) +
-    `<body class="ab-sub">${topbar(lang, slug, sections)}<main class="service-page wrap"><nav aria-label="${attr(u.home)}"><a href="${lp[lang]}">${esc(u.home)}</a> / ${esc(c.crumb)}</nav><section class="service-hero"><h1>${esc(h1)}</h1><p class="service-lead">${esc(c.lead)}</p><ul class="service-facts">${c.facts.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul><div class="service-actions"><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.estimate)}</a><a href="${anchorId}">${esc(c.anchor)}</a></div></section>${middle}<section id="process"><h2>${esc(u.how)}</h2>${howGrid(process4[lang])}</section><section id="faq"><h2>${esc(u.faq)}</h2>${faqHtml(c.faqList)}</section><section><h2>${esc(u.others)}</h2><nav class="service-related">${relatedLinks(lang, others)}</nav></section><section class="service-contact" id="contact"><h2>${esc(c.contactH)}</h2><p>${esc(c.contactP)}</p><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.write)}</a></section></main>${footer(lang)}</body></html>\n`;
+    `<body class="ab-sub">${topbar(lang, slug, sections)}<main class="service-page wrap"><nav aria-label="${attr(u.home)}"><a href="${lp[lang]}">${esc(u.home)}</a> / ${esc(c.crumb)}</nav><section class="service-hero"><h1>${esc(h1)}</h1><p class="service-lead">${esc(c.lead)}</p><ul class="service-facts">${c.facts.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul><div class="service-actions"><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.estimate)}</a><a href="${anchorId}">${esc(c.anchor)}</a></div></section>${middle}<section id="process"><h2>${esc(u.how)}</h2>${howGrid(process4[lang])}</section><section id="faq"><h2>${esc(u.faq)}</h2>${faqHtml(c.faqList)}</section><section><h2>${esc(u.others)}</h2><nav class="service-related">${relatedLinks(lang, others)}</nav></section><section class="service-contact" id="contact"><h2>${esc(c.contactH)}</h2><p>${esc(c.contactP).replace('\n', '<br>')}</p><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.write)}</a></section></main>${footer(lang)}</body></html>\n`;
 }
 
 /* ------------------------------------------------------------------ bots page */
@@ -472,7 +472,7 @@ ${howGrid(c.proc)}</section>
 ${faqHtml(c.faqList)}
 </section>
 
-<section class="tg-section tg-contact" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">${c.contactH}</h2><p>${esc(c.contactP)}</p><div class="tg-actions"><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.write)}</a><a class="tg-text-link" href="${lp[lang]}#contact">${esc(c.contactLink)}</a></div></section>
+<section class="tg-section tg-contact" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">${c.contactH}</h2><p>${esc(c.contactP).replace('\n', '<br>')}</p><div class="tg-actions"><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.write)}</a><a class="tg-text-link" href="${lp[lang]}#contact">${esc(c.contactLink)}</a></div></section>
 <nav class="tg-related" aria-label="${attr(u.others)}">${relatedLinks(lang, ['telegram-mini-apps', 'website-development'])}</nav>
 </main>
 ${footer(lang)}
