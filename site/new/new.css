@@ -136,6 +136,7 @@ h1{margin-top:22px;font-size:clamp(38px,4.6vw,64px);line-height:1.04;letter-spac
 .case-media:hover .screen{transform:translateY(-8px)}
 .case-body{padding:22px 16px 14px}
 .case-wide .case-body{padding:24px 28px}
+.case-name{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--violet-soft)!important;margin:0 0 8px!important}
 .case h3{font-size:26px;line-height:1.2;letter-spacing:-.025em;font-weight:700}
 .case p{margin-top:10px;color:var(--muted);font-size:16px;line-height:1.55}
 
@@ -221,9 +222,14 @@ h1{margin-top:22px;font-size:clamp(38px,4.6vw,64px);line-height:1.04;letter-spac
 .how-n{display:block;font-size:14px;font-weight:800;color:var(--violet);margin-bottom:28px}
 .how-grid h3{font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:700}
 .how-grid p{margin-top:12px;color:var(--ink-muted);font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:48px;counter-reset:s}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin-top:48px;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:22px 16px 0 0;border-top:2px solid rgba(20,15,36,.14)}
-.steps li::before{content:counter(s);position:absolute;top:-15px;left:0;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--violet);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink)}
+.steps li::before{content:counter(s);position:absolute;top:-15px;left:0;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--violet);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink);z-index:1;animation:stepPulse 10s ease-out infinite}
+.steps li:nth-child(2)::before{animation-delay:2s}.steps li:nth-child(3)::before{animation-delay:4s}.steps li:nth-child(4)::before{animation-delay:6s}.steps li:nth-child(5)::before{animation-delay:8s}
+/* шарик идёт по этапам, на каждом этапе кружок вспыхивает */
+.steps::before{content:"";position:absolute;top:-6px;left:7px;width:14px;height:14px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 4px rgba(124,92,255,.25),0 0 18px rgba(124,92,255,.8);animation:stepDot 10s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes stepDot{0%,14%{left:7px;opacity:1}20%,34%{left:calc(20% + 7px)}40%,54%{left:calc(40% + 7px)}60%,74%{left:calc(60% + 7px)}80%,94%{left:calc(80% + 7px);opacity:1}97%{left:calc(80% + 7px);opacity:0}98%{left:7px;opacity:0}100%{left:7px;opacity:1}}
+@keyframes stepPulse{0%{background:var(--violet);color:#fff;box-shadow:0 0 0 0 rgba(124,92,255,.55)}12%{box-shadow:0 0 0 16px rgba(124,92,255,0)}16%{background:var(--violet);color:#fff}22%,100%{background:#fff;color:var(--ink);box-shadow:0 0 0 0 rgba(124,92,255,0)}}
 .steps b{display:block;margin-top:10px;font-size:16px}
 .steps span{font-size:14px;color:var(--ink-muted)}
 
@@ -317,6 +323,7 @@ h1{margin-top:22px;font-size:clamp(38px,4.6vw,64px);line-height:1.04;letter-spac
   .steps{grid-template-columns:1fr;gap:18px;border-left:2px solid rgba(20,15,36,.14);margin-left:14px}
   .steps li{border-top:0;padding:0 0 0 26px}
   .steps li::before{left:-15px;top:0}
+  .steps::before{display:none}
   .steps b{margin-top:2px}
   .contact{padding:64px 0 88px}
   .contact-in{grid-template-columns:1fr;gap:36px}
