@@ -10,7 +10,7 @@ import {finalize} from './lib/price.mjs';
 const root=process.cwd();
 const template=fs.readFileSync(path.join(root,'scripts/templates/home.ru.html'),'utf8');
 const domain='https://ab-digital.kz';
-const ogImage=domain+'/assets/og-image.png';
+const ogImageFor=lang=>domain+'/assets/og/og-'+lang+'.png';
 const ogImageAlt='AB/digital: Telegram bots, Mini Apps, websites';
 const email='admin@ab-digital.kz';
 const phone='+77078360420';
@@ -65,14 +65,14 @@ function headMetadata(locale){
     '<meta property="og:title" content="'+escapeAttr(locale.title)+'">'+
     '<meta property="og:description" content="'+escapeAttr(locale.description)+'">'+
     '<meta property="og:url" content="'+u+'">'+
-    '<meta property="og:image" content="'+ogImage+'">'+
+    '<meta property="og:image" content="'+ogImageFor(locale.lang)+'">'+
     '<meta property="og:image:width" content="1200">'+
     '<meta property="og:image:height" content="630">'+
     '<meta property="og:image:alt" content="'+ogImageAlt+'">'+
     '<meta name="twitter:card" content="summary_large_image">'+
     '<meta name="twitter:title" content="'+escapeAttr(locale.title)+'">'+
     '<meta name="twitter:description" content="'+escapeAttr(locale.description)+'">'+
-    '<meta name="twitter:image" content="'+ogImage+'">'+
+    '<meta name="twitter:image" content="'+ogImageFor(locale.lang)+'">'+
     '<script type="application/ld+json">'+jsonForHtml(organization)+'</script>'+
     '<script type="application/ld+json">'+jsonForHtml(website)+'</script>';
 }
