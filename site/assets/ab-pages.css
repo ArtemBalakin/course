@@ -228,3 +228,8 @@
   .ab-sub .tg-cost-bottom{gap:24px}
   .ab-sub main section p,.ab-sub main section li,.ab-sub main .tg-small,.ab-sub main .tg-section-intro{font-size:16.5px}
 }
+
+/* правки 2026-12-18: один серый для текста, без линии в карточках задач */
+.ab-sub main .tcard .tcard-fit{border-top:0;padding-top:14px}
+.ab-sub .tg-list,.ab-sub .tg-project-body>p,.ab-sub .tg-project-footer>p,.ab-sub .tg-integrations p,.ab-sub .tg-handover p,.ab-sub .tg-flow p,.ab-sub .tg-task p,.ab-sub .tg-format p:not(.tg-project-tag),.ab-sub .service-three ul,.ab-sub .service-cases p:not(.service-case-label),.ab-sub .service-card-term,.ab-sub .service-note{color:#565072}
+.ab-sub .tg-project-footer strong{color:#140F24}

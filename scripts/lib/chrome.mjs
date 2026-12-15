@@ -1,7 +1,7 @@
 /* Общая шапка и подвал для страниц услуг и документов — как на главной (scripts/templates/home.ru.html).
  * Стили: /assets/ab.css (общие) + /assets/ab-pages.css (внутренние страницы). Меню: /assets/ab.js.
  */
-export const ASSET_V = '20261218-1';
+export const ASSET_V = '20261218-2';
 const homePath = { ru: '/', kk: '/kk/', en: '/en/' };
 const T = {
   ru: { home: 'AB/digital — на главную', main: 'Основное меню', mobile: 'Мобильное меню', open: 'Открыть меню', cases: 'Кейсы', services: 'Услуги', how: 'Как работаем', contacts: 'Контакты', cta: 'Обсудить проект', tg: 'Написать в Telegram', lang: 'Язык сайта', privacy: 'Политика конфиденциальности', docs: 'Документы' },

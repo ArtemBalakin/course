@@ -1,7 +1,7 @@
 // Генерирует хаб-страницы /services/, /kk/services/, /en/services/
 import fs from 'node:fs';
 import { siteHeader, siteFooter, chromeCss, chromeJs } from './lib/chrome.mjs';
-import { wrapPrices } from './lib/price.mjs';
+import { finalize } from './lib/price.mjs';
 const L = {
   ru: { base:'', lang:'ru', loc:'ru_RU', home:'Главная', h1:'Услуги студии AB/digital', title:'Услуги: Telegram-боты, Mini Apps и сайты | AB/digital',
     desc:'Разработка Telegram-ботов от 70 000 ₸, Telegram Mini Apps от 500 000 ₸ и сайтов от 250 000 ₸ в Алматы и по всему Казахстану.',
@@ -30,5 +30,5 @@ ${siteHeader(k, x => `${L[x].base}/services/`)}
 ${siteFooter(k)}${chromeJs}
 </body></html>
 `;
-  fs.writeFileSync(`site${t.base}/services/index.html`, wrapPrices(html));
+  fs.writeFileSync(`site${t.base}/services/index.html`, finalize(html));
 }

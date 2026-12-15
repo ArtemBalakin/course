@@ -11,3 +11,7 @@ export function wrapPrices(html) {
   return head + body.map(part => part.startsWith('<') ? part : part.replace(AMOUNT, (m, n) =>
     `<span data-kzt="${n.replace(/\D/g, '')}">${m}</span>`)).join('');
 }
+
+import { noHang } from './typo.mjs';
+/* Всё, что делается с готовой страницей перед записью: цены и неразрывные пробелы. */
+export const finalize = html => noHang(wrapPrices(html));

@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {wrapPrices} from './lib/price.mjs';
+import {finalize} from './lib/price.mjs';
 
 const root=process.cwd();
 const template=fs.readFileSync(path.join(root,'scripts/templates/home.ru.html'),'utf8');
@@ -141,7 +141,7 @@ for(const locale of Object.values(locales)){
   }
   const target=path.join(root,'site',locale.lang==='ru'?'index.html':locale.lang+'/index.html');
   fs.mkdirSync(path.dirname(target),{recursive:true});
-  fs.writeFileSync(target,wrapPrices(html));
+  fs.writeFileSync(target,finalize(html));
   outFiles.push(path.relative(root,target));
 }
 // lastmod is the page's last commit date, or today while the page has uncommitted changes.
