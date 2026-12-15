@@ -1,6 +1,5 @@
 {
   "Услуги": "Services",
-  "Проекты": "Projects",
   "Опыт": "Experience",
   "Процесс": "Process",
   "Написать в Telegram": "Message us on Telegram",
@@ -273,7 +272,6 @@
   "С 2021 года делаем сайты, ботов и сервисы для бизнеса.": "Since 2021 we have been building websites, bots and services for businesses.",
   "Здесь — самые востребованные продукты, а по вашему запросу покажем больше проектов.": "Here are our most popular products; we can show more projects on request.",
   "Бот для онлайн-курса танцев": "Bot for an online dance course",
-  "Бот и сайт курса. Ученица оплачивает тариф картой и сразу получает уроки — без ручной выдачи доступа.": "A bot and website for the course. A student pays for a plan by card and gets the lessons right away, with no manual access handling.",
   "Сайт": "Website",
   "Онлайн-оплата": "Online payment",
   "Онлайн-курс": "Online course",
@@ -357,7 +355,6 @@
   "политикой конфиденциальности": "privacy policy",
   "Политика конфиденциальности": "Privacy policy",
   "AB/digital — на главную": "AB/digital — home",
-  "Latina Solo — страница курса": "Latina Solo — course page",
   "Бот курса: меню, тарифы, уроки модуля и программа курса": "Course bot: menu, plans, module lessons and syllabus",
   "SpeakUp Chinese — сайт школы": "SpeakUp Chinese — school website",
   "Бот школы: меню преподавателя, отметка урока, оплата пакета и отчёт за месяц": "School bot: teacher menu, lesson tracking, package payment and monthly report",
@@ -376,5 +373,11 @@
   "Документы": "Documents",
   "Закрыть меню": "Close menu",
   "Не удалось подтвердить доставку заявки. Данные остались в форме. Попробуйте ещё раз или напишите нам в Telegram.": "We couldn't confirm your request was delivered. Your details are still in the form. Please try again or message us on Telegram.",
-  "Связаться в Telegram": "Message us on Telegram"
+  "Связаться в Telegram": "Message us on Telegram",
+  "Ученица выбирает тариф, оплачивает картой и сразу получает уроки в Telegram — без ручной выдачи доступа.": "A student picks a plan, pays by card and gets the lessons in Telegram right away, with no manual access.",
+  "Сайт онлайн-курса танцев": "Website for an online dance course",
+  "Страница курса на русском и казахском: программа, тарифы и оплата картой. После оплаты доступ к урокам открывается в боте.": "Course page in Russian and Kazakh with the programme, plans and card payment. After payment, lesson access opens in the bot.",
+  "Latina Solo — бот курса в Telegram": "Latina Solo — course bot in Telegram",
+  "Latina Solo — сайт курса": "Latina Solo — course website",
+  "Главная страница сайта курса Latina Solo by Sabina": "Home page of the Latina Solo by Sabina course website"
 }
