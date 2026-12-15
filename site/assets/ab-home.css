@@ -274,3 +274,8 @@ h1{margin-top:22px;font-size:clamp(38px,4.6vw,64px);line-height:1.04;letter-spac
 .case-site .case-media{height:420px}
 .case-site .screen{width:90%}
 @media (max-width:760px){.case-site .case-media{height:auto}}
+/* карточки услуг кликабельны целиком */
+.svc-link::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2}
+.svc article:hover .svc-link svg{transform:translateX(4px)}
+.svc-link:focus-visible{outline:none}
+.svc article:has(.svc-link:focus-visible){outline:2px solid var(--violet-soft);outline-offset:3px}

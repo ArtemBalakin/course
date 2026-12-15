@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { siteHeader, siteFooter, chromeCss, chromeJs } from './lib/chrome.mjs';
+import { taskCard, ART_SETS } from './lib/art.mjs';
 
 const root = process.cwd();
 const domain = 'https://ab-digital.kz';
@@ -355,9 +356,16 @@ function pageHead(lang, slug, title, desc, ogTitle, css, ldExtra, faqList, servi
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1b26"><title>${esc(title)}</title><meta name="description" content="${attr(desc)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${url}">${alternates}<meta property="og:type" content="website"><meta property="og:site_name" content="AB/digital"><meta property="og:locale" content="${ogLocale[lang]}"><meta property="og:title" content="${attr(ogTitle)}"><meta property="og:description" content="${attr(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${OG_IMAGE_ALT}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${attr(ogTitle)}"><meta name="twitter:description" content="${attr(desc)}"><meta name="twitter:image" content="${OG_IMAGE}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">${css}${ld}<script src="/assets/analytics.js" defer></script><script src="/assets/preview-redirect.js"></script></head>`;
 }
 
-function topbar(lang, slug, contactLabel) {
-  return siteHeader(lang, l => servicePath(l, slug));
+function topbar(lang, slug, sections) {
+  return siteHeader(lang, l => servicePath(l, slug), sections);
 }
+
+/* Разделы страниц сайтов и Mini Apps для меню шапки */
+const SECTIONS = {
+  sites: { ru: ['Виды и цены', 'Что входит', 'Примеры', 'Как работаем', 'Вопросы'], kk: ['Түрлері мен бағасы', 'Не кіреді', 'Мысалдар', 'Қалай жұмыс істейміз', 'Сұрақтар'], en: ['Types and prices', 'What is included', 'Examples', 'How we work', 'Questions'] },
+  apps: { ru: ['Задачи', 'Пример', 'Что входит', 'Как работаем', 'Вопросы'], kk: ['Міндеттер', 'Мысал', 'Не кіреді', 'Қалай жұмыс істейміз', 'Сұрақтар'], en: ['Tasks', 'Example', 'What is included', 'How we work', 'Questions'] },
+};
+const howGrid = steps => `<div class="how-grid">${steps.map(([h, p], i) => `<article><span class="how-n">0${i + 1}</span><h3>${esc(h.replace(/\.$/, ''))}</h3><p>${esc(p)}</p></article>`).join('')}</div>`;
 
 function footer(lang) {
   return siteFooter(lang) + chromeJs;
@@ -375,21 +383,23 @@ function servicePage(lang, slug, c, kind) {
   const h1 = u.names[slug];
   let middle;
   if (kind === 'sites') {
-    middle = `<section id="kinds"><h2>${esc(c.kindsH)}</h2><div class="service-grid">${c.kinds.map(([n, p, t, d, f]) => `<article><h3>${esc(n)}</h3><p class="service-card-price">${esc(p)}</p><p class="service-card-term">${esc(t)}</p><p>${esc(d)}</p><p class="service-fit">${esc(f)}</p></article>`).join('')}</div><p class="service-note">${esc(c.note)}</p></section>
+    middle = `<section id="kinds"><h2>${esc(c.kindsH)}</h2><div class="tcards">${c.kinds.map(([n, p, t, d, f], i) => taskCard(i, ...ART_SETS.sites[i], `<h3>${esc(n)}</h3><p class="tcard-price">${esc(p)} <span>· ${esc(t)}</span></p><p>${esc(d)}</p><p class="tcard-fit">${esc(f)}</p>`)).join('')}</div><p class="service-note">${esc(c.note)}</p></section>
 <section class="service-example" id="included"><h2>${esc(c.inclH)}</h2>${threeCols(c.inclCols, 'service-three')}</section>
 <section id="examples"><h2>${esc(c.exH)}</h2><p class="service-note">${esc(c.exP)}</p><div class="service-cases">${c.cases.map(([img, alt, label, name, text, url, linkText]) => {
       const ext = /^https?:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : '';
       return `<article><a class="service-case-shot" href="${attr(url)}"${ext} tabindex="-1" aria-hidden="true"><img src="/assets/portfolio/${img}" alt="${attr(alt)}" width="1100" height="720" loading="lazy" decoding="async"></a><p class="service-case-label">${esc(label)}</p><h3>${esc(name)}</h3><p>${esc(text)}</p><a href="${attr(url)}"${ext}>${esc(linkText)} ↗</a></article>`;
     }).join('')}</div><p class="service-note">${esc(c.exNote)} <a href="${lp[lang]}#cases">${esc(c.exLink)}</a></p></section>`;
   } else {
-    middle = `<section id="tasks"><h2>${esc(c.tasksH)}</h2><div class="service-grid">${c.tasks.map(([n, d, f]) => `<article><h3>${esc(n)}</h3><p>${esc(d)}</p><p class="service-fit">${esc(f)}</p></article>`).join('')}</div></section>
-<section class="service-example"><h2>${esc(c.exH)}</h2><p>${esc(c.exP)}</p><a href="${servicePath(lang, 'telegram-bots')}#salon-booking">${esc(c.exLink)}</a></section>
+    middle = `<section id="tasks"><h2>${esc(c.tasksH)}</h2><div class="tcards">${c.tasks.map(([n, d, f], i) => taskCard(i, ...ART_SETS.apps[i], `<h3>${esc(n)}</h3><p>${esc(d)}</p><p class="tcard-fit">${esc(f)}</p>`)).join('')}</div></section>
+<section class="service-example" id="example"><h2>${esc(c.exH)}</h2><p>${esc(c.exP)}</p><a href="${servicePath(lang, 'telegram-bots')}#salon-booking">${esc(c.exLink)}</a></section>
 <section class="service-example" id="included"><h2>${esc(c.inclH)}</h2>${threeCols(c.inclCols, 'service-three')}</section>`;
   }
   const others = kind === 'sites' ? ['telegram-bots', 'telegram-mini-apps'] : ['telegram-bots', 'website-development'];
   const anchorId = kind === 'sites' ? '#kinds' : '#tasks';
+  const secIds = kind === 'sites' ? ['#kinds', '#included', '#examples', '#process', '#faq'] : ['#tasks', '#example', '#included', '#process', '#faq'];
+  const sections = secIds.map((id, i) => [id, SECTIONS[kind === 'sites' ? 'sites' : 'apps'][lang][i]]);
   return pageHead(lang, slug, c.title, c.desc, c.ogTitle, css, null, c.faqList, h1, null, offers) +
-    `<body class="ab-sub">${topbar(lang, slug, u.topProject)}<main class="service-page wrap"><nav aria-label="${attr(u.home)}"><a href="${lp[lang]}">${esc(u.home)}</a> / ${esc(c.crumb)}</nav><section class="service-hero"><p class="service-kicker">${u.kicker}</p><h1>${esc(h1)}</h1><p class="service-lead">${esc(c.lead)}</p><ul class="service-facts">${c.facts.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul><div class="service-actions"><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.estimate)}</a><a href="${anchorId}">${esc(c.anchor)}</a></div></section>${middle}<section><h2>${esc(u.how)}</h2><ol class="service-process">${process4[lang].map(([a, b]) => `<li><strong>${esc(a)}</strong> ${esc(b)}</li>`).join('')}</ol></section><section><h2>${esc(u.faq)}</h2>${faqHtml(c.faqList)}</section><section><h2>${esc(u.others)}</h2><nav class="service-related">${relatedLinks(lang, others)}</nav></section><section class="service-contact"><h2>${esc(c.contactH)}</h2><p>${esc(c.contactP)}</p><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.write)}</a></section></main>${footer(lang)}</body></html>\n`;
+    `<body class="ab-sub">${topbar(lang, slug, sections)}<main class="service-page wrap"><nav aria-label="${attr(u.home)}"><a href="${lp[lang]}">${esc(u.home)}</a> / ${esc(c.crumb)}</nav><section class="service-hero"><h1>${esc(h1)}</h1><p class="service-lead">${esc(c.lead)}</p><ul class="service-facts">${c.facts.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul><div class="service-actions"><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.estimate)}</a><a href="${anchorId}">${esc(c.anchor)}</a></div></section>${middle}<section id="process"><h2>${esc(u.how)}</h2>${howGrid(process4[lang])}</section><section id="faq"><h2>${esc(u.faq)}</h2>${faqHtml(c.faqList)}</section><section><h2>${esc(u.others)}</h2><nav class="service-related">${relatedLinks(lang, others)}</nav></section><section class="service-contact" id="contact"><h2>${esc(c.contactH)}</h2><p>${esc(c.contactP)}</p><a class="btn btn-accent" href="${TG}" target="_blank" rel="noopener noreferrer">${esc(u.write)}</a></section></main>${footer(lang)}</body></html>\n`;
 }
 
 /* ------------------------------------------------------------------ bots page */
@@ -405,12 +415,12 @@ ${shots(names, p.caps, p.alts, c.screenLabel)}
   const chat = c.chat.map(([who, text, btns]) => `<div class="tg-msg tg-msg-${who}">${esc(text)}${btns ? `<div class="tg-btns">${btns.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : ''}</div>`).join('\n');
   const body = `<body class="ab-sub">
 <a class="tg-skip" href="#main">${esc(u.skip)}</a>
-${topbar(lang, slug, u.topBots)}
+${topbar(lang, slug, ['#demo', '#tasks', '#examples', '#cost', '#included', '#process', '#faq'].map((id, i) => [id, esc(c.anchors[i])]))}
 <main class="tg-page wrap" id="main">
 <nav class="tg-crumbs" aria-label="${attr(u.home)}"><a href="${lp[lang]}">${esc(u.home)}</a><span aria-hidden="true"> / </span><span aria-current="page">${esc(c.crumb)}</span></nav>
 
 <section class="tg-hero" aria-labelledby="tg-title">
-<div class="tg-hero-copy"><p class="tg-eyebrow">${u.eyebrow}</p>
+<div class="tg-hero-copy">
 <h1 id="tg-title">${c.h1}</h1>
 <p class="tg-lead">${esc(c.lead)}</p>
 <ul class="tg-facts">${c.facts.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul>
@@ -420,8 +430,6 @@ ${topbar(lang, slug, u.topBots)}
 <div class="tg-hero-phones"><img class="tg-phone-salon" src="/assets/portfolio/iphone/salon-services.webp" alt="${attr(c.showcaseAlt[0])}" width="824" height="1702" fetchpriority="high"><img class="tg-phone-reminder" src="/assets/portfolio/iphone/reminder-today.webp" alt="${attr(c.showcaseAlt[1])}" width="824" height="1702" decoding="async"></div>
 <p>${esc(c.showcaseP)}<br><span>${esc(c.showcaseS)}</span></p></a>
 </section>
-
-<nav class="tg-anchors" aria-label="${attr(c.crumb)}"><a href="#demo">${esc(c.anchors[0])}</a><a href="#tasks">${esc(c.anchors[1])}</a><a href="#examples">${esc(c.anchors[2])}</a><a href="#cost">${esc(c.anchors[3])}</a><a href="#included">${esc(c.anchors[4])}</a><a href="#process">${esc(c.anchors[5])}</a><a href="#faq">${esc(c.anchors[6])}</a></nav>
 
 <section class="tg-section tg-demo" id="demo" aria-labelledby="demo-title">
 <div class="tg-chat" role="img" aria-label="${attr(c.chatLabel)}">
@@ -435,8 +443,8 @@ ${chat}
 </section>
 
 <section class="tg-section" id="tasks" aria-labelledby="tasks-title"><div class="tg-section-head"><h2 id="tasks-title">${esc(c.tasksH)}</h2></div>
-<div class="tg-task-grid tg-task-grid-2">
-${c.tasks.map(([n, d, f]) => `<article class="tg-task"><h3>${esc(n)}</h3><p>${esc(d)}</p><p class="tg-fit">${esc(f)}</p></article>`).join('\n')}
+<div class="tcards">
+${c.tasks.map(([n, d, f], i) => taskCard(i, ...ART_SETS.bots[i], `<h3>${esc(n)}</h3><p>${esc(d)}</p><p class="tcard-fit">${esc(f)}</p>`)).join('\n')}
 </div></section>
 
 <section class="tg-section" id="examples" aria-labelledby="examples-title"><div class="tg-section-head"><h2 id="examples-title">${esc(c.exH)}</h2><p class="tg-section-intro">${esc(c.exP)}</p></div>
@@ -457,7 +465,7 @@ ${c.tiers.map(([l, h, p, t, d]) => `<article><span>${esc(l)}</span><h3>${esc(h)}
 ${threeCols(c.inclCols, 'tg-scope-columns tg-three')}</section>
 
 <section class="tg-section" id="process" aria-labelledby="process-title"><div class="tg-section-head"><h2 id="process-title">${esc(c.procH)}</h2></div>
-<ol class="tg-process">${c.proc.map(([h, p], i) => `<li><span>0${i + 1}</span><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join('')}</ol></section>
+${howGrid(c.proc)}</section>
 
 <section class="tg-section tg-faq" id="faq" aria-labelledby="faq-title"><div class="tg-section-head"><h2 id="faq-title">${esc(u.faq)}</h2></div>
 ${faqHtml(c.faqList)}

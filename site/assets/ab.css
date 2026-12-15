@@ -105,3 +105,6 @@ section{scroll-margin-top:84px}
 .foot .logo{color:var(--ink)}
 .top{color:var(--text)}
 .ab-sub .top-in{background:rgba(14,11,24,.86)}
+.top-sections .nav{gap:22px;font-size:14px}
+.top-sections .nav a.is-on{color:var(--text)}
+@media (max-width:1320px) and (min-width:1181px){.top-sections .nav{gap:16px;font-size:13.5px}.top-sections .top-in{gap:24px}}

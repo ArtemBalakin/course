@@ -1,7 +1,7 @@
 /* Общая шапка и подвал для страниц услуг и документов — как на главной (scripts/templates/home.ru.html).
  * Стили: /assets/ab.css (общие) + /assets/ab-pages.css (внутренние страницы). Меню: /assets/ab.js.
  */
-export const ASSET_V = '20261216-2';
+export const ASSET_V = '20261217-1';
 const homePath = { ru: '/', kk: '/kk/', en: '/en/' };
 const T = {
   ru: { home: 'AB/digital — на главную', main: 'Основное меню', mobile: 'Мобильное меню', open: 'Открыть меню', cases: 'Кейсы', services: 'Услуги', how: 'Как работаем', contacts: 'Контакты', cta: 'Обсудить проект', tg: 'Написать в Telegram', lang: 'Язык сайта', privacy: 'Политика конфиденциальности', docs: 'Документы' },
@@ -13,12 +13,16 @@ const label = { ru: 'RU', kk: 'ҚАЗ', en: 'EN' };
 export const chromeCss = `<link rel="stylesheet" href="/assets/ab.css?v=${ASSET_V}"><link rel="stylesheet" href="/assets/ab-pages.css?v=${ASSET_V}">`;
 export const chromeJs = `<script src="/assets/ab.js?v=${ASSET_V}" defer></script>`;
 
-/** pathFor(lang) — адрес этой же страницы на другом языке; null — переключатель не показываем. */
-export function siteHeader(lang, pathFor) {
+/** pathFor(lang) — адрес этой же страницы на другом языке; null — переключатель не показываем.
+ *  sections — [[href, подпись], …]: разделы текущей страницы; тогда меню шапки ведёт по ним, а не по главной. */
+export function siteHeader(lang, pathFor, sections) {
   const t = T[lang], h = homePath[lang];
   const sw = pathFor ? `<nav class="lang-switch" aria-label="${t.lang}">${['ru', 'kk', 'en'].map(l => `<a href="${pathFor(l)}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ''}>${label[l]}</a>`).join('')}</nav>` : '';
-  const links = `<a href="${h}#cases">${t.cases}</a><a href="${h}#services">${t.services}</a><a href="${h}#how">${t.how}</a><a href="${h}#contact">${t.contacts}</a>`;
-  return `<header class="top"><div class="top-in"><a class="logo" href="${h}" aria-label="${t.home}"><span class="logo-mark" aria-hidden="true">a<i>.</i></span>AB/digital</a><nav class="nav" aria-label="${t.main}">${links}</nav><a class="btn btn-ghost btn-sm top-cta" href="${h}#contact">${t.cta}</a>${sw}<button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-nav" aria-label="${t.open}"><span></span><span></span></button></div><nav class="m-nav" id="m-nav" aria-label="${t.mobile}" hidden>${links}<a href="https://t.me/ArtemBalakin" target="_blank" rel="noopener noreferrer">${t.tg}</a>${sw}</nav></header>`;
+  const links = sections
+    ? sections.map(([href, text]) => `<a href="${href}">${text}</a>`).join('')
+    : `<a href="${h}#cases">${t.cases}</a><a href="${h}#services">${t.services}</a><a href="${h}#how">${t.how}</a><a href="${h}#contact">${t.contacts}</a>`;
+  const cta = sections ? '#contact' : `${h}#contact`;
+  return `<header class="top${sections ? ' top-sections' : ''}"><div class="top-in"><a class="logo" href="${h}" aria-label="${t.home}"><span class="logo-mark" aria-hidden="true">a<i>.</i></span>AB/digital</a><nav class="nav" aria-label="${t.main}">${links}</nav><a class="btn btn-ghost btn-sm top-cta" href="${cta}">${t.cta}</a>${sw}<button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-nav" aria-label="${t.open}"><span></span><span></span></button></div><nav class="m-nav" id="m-nav" aria-label="${t.mobile}" hidden>${links}<a href="https://t.me/ArtemBalakin" target="_blank" rel="noopener noreferrer">${t.tg}</a>${sw}</nav></header>`;
 }
 
 export function siteFooter(lang) {

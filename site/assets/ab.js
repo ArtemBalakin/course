@@ -6,6 +6,19 @@
   const tr=v=>(window.AB_TRANSLATIONS&&window.AB_TRANSLATIONS[v])||v;
   const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Шапка страницы услуги ведёт по её разделам: подсвечиваем раздел, который сейчас на экране
+  const secLinks=[...document.querySelectorAll('.top-sections .nav a[href^="#"]')];
+  if(secLinks.length&&'IntersectionObserver' in window){
+    const byId=new Map(secLinks.map(a=>[a.getAttribute('href').slice(1),a]));
+    const seen=new Map();
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>seen.set(e.target.id,e.isIntersecting));
+      const cur=[...byId.keys()].find(id=>seen.get(id));
+      secLinks.forEach(a=>a.classList.toggle('is-on',a===byId.get(cur)));
+    },{rootMargin:'-120px 0px -55% 0px'});
+    byId.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});
+  }
+
   // Mobile menu
   const btn=document.querySelector('.menu-btn');
   const menu=document.getElementById('m-nav');

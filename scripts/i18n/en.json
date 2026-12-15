@@ -331,7 +331,6 @@
   "Перед началом согласуем стоимость, этапы и результат каждого из них.": "Before starting, we agree on the cost, the stages and the result of each one.",
   "Показываем результат по ходу работы": "We show results as we go",
   "Сначала прототип, потом рабочие версии. Вы видите продукт задолго до запуска.": "First a prototype, then working versions. You see the product long before launch.",
-  "Говорим с тем, кто делает": "You talk to the people who build it",
   "Задачу обсуждаете с командой разработки напрямую, без цепочки менеджеров.": "You discuss the task directly with the development team, without a chain of managers.",
   "Остаёмся на связи после запуска": "We stay in touch after launch",
   "Вопросы можно задавать в Telegram. Поддержку и развитие обсуждаем заранее.": "You can ask questions on Telegram. Support and further development are agreed in advance.",
@@ -379,5 +378,6 @@
   "Страница курса на русском и казахском: программа, тарифы и оплата картой. После оплаты доступ к урокам открывается в боте.": "Course page in Russian and Kazakh with the programme, plans and card payment. After payment, lesson access opens in the bot.",
   "Latina Solo — бот курса в Telegram": "Latina Solo — course bot in Telegram",
   "Latina Solo — сайт курса": "Latina Solo — course website",
-  "Главная страница сайта курса Latina Solo by Sabina": "Home page of the Latina Solo by Sabina course website"
+  "Главная страница сайта курса Latina Solo by Sabina": "Home page of the Latina Solo by Sabina course website",
+  "Общаетесь напрямую с командой": "You talk to the team directly"
 }

@@ -112,3 +112,119 @@
 .ab-sub .tg-related .tg-card h2{font-size:24px;margin-bottom:12px}
 .ab-sub .tg-related .tg-card strong{color:var(--violet);font-size:18px}
 @media (max-width:900px){.ab-sub .tg-section .tg-related{grid-template-columns:1fr}}
+
+/* ===== правки 2026-12-17 ===== */
+/* первый экран: один фиолетовый градиент, телефоны не наезжают на подпись */
+.ab-sub .tg-page h1 span{background:linear-gradient(100deg,#D9CFFF 0%,#A48BFF 45%,#7C5CFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-sub .tg-hero-phones{height:auto;padding:18px 10px 26px;align-items:flex-start}
+.ab-sub .tg-hero-phones img{max-width:190px}
+.ab-sub .tg-hero-showcase>p{position:relative;z-index:1}
+.ab-sub .tg-section,.ab-sub .service-page section,.ab-sub .tg-project{scroll-margin-top:100px}
+
+/* единый размер текста в блоках */
+.ab-sub main section p,.ab-sub main section li,.ab-sub main .tg-small,.ab-sub main .tg-section-intro,.ab-sub main .service-note,
+.ab-sub .tg-project-body>p,.ab-sub .tg-project-body .tg-list,.ab-sub .tg-project-footer>p,.ab-sub .tg-project-lead,
+.ab-sub .tg-cost-bottom p,.ab-sub .tg-faq details p,.ab-sub .service-page details p,.ab-sub .tg-demo-text p,.ab-sub .tg-demo-text li{font-size:18px;line-height:1.65}
+.ab-sub main .tg-small,.ab-sub main .service-note{color:var(--ink-muted)}
+.ab-sub .tg-hero .tg-lead,.ab-sub .service-hero .service-lead{font-size:19px}
+.ab-sub .tg-facts li,.ab-sub .service-facts li{font-size:15px}
+
+/* карточки задач — как «Что делаем» на главной */
+.tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.tcard{--a:var(--violet);position:relative;display:flex;flex-direction:column;padding:26px;border-radius:var(--r-l);color:var(--text);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--a) 18%,#161227) 0%,#161227 60%);border:1px solid color-mix(in srgb,var(--a) 30%,transparent);box-shadow:0 24px 50px -30px rgba(30,20,80,.6);transition:transform .3s,border-color .3s}
+.tcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a) 70%,transparent)}
+.tc-sky{--a:var(--sky)}.tc-violet{--a:var(--violet)}.tc-lime{--a:var(--lime)}.tc-amber{--a:var(--amber)}
+.tcard-art{position:relative;height:150px;margin:-8px -8px 0;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.tcard-ico{position:relative;z-index:1;margin:-28px 0 0 10px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--a);color:#0E0B18;box-shadow:0 10px 24px color-mix(in srgb,var(--a) 45%,transparent)}
+.tcard-ico svg{width:24px;height:24px}
+.ab-sub .tcard h3{margin:18px 0 0;font-size:24px;letter-spacing:-.02em;color:#fff}
+.ab-sub main .tcard p{margin:10px 0 0;font-size:16px;line-height:1.6;color:#C9C2DE}
+.ab-sub main .tcard .tcard-fit{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);color:#ABA3C2}
+.tcard h3+p,.tcard p+p:not(.tcard-fit){margin-bottom:16px}
+.ab-sub main .tcard .tcard-price{font-size:20px;font-weight:800;color:var(--a)}
+.tcard-price span{font-size:15px;font-weight:600;color:#ABA3C2}
+/* иллюстрации */
+.tcard-art>span{position:absolute;inset:0}
+.ta-chat i{position:absolute;height:30px;border-radius:14px}
+.ta-chat .in{left:16px;top:18px;width:58%;background:#2A3346;border-bottom-left-radius:4px}
+.ta-chat .out{right:16px;top:58px;width:46%;background:var(--a);border-bottom-right-radius:4px;animation:taPop .6s .2s both}
+.ta-chat b{position:absolute;top:102px;width:22%;height:26px;border-radius:9px;background:color-mix(in srgb,var(--a) 20%,transparent);border:1px solid color-mix(in srgb,var(--a) 45%,transparent)}
+.ta-chat b:first-of-type{right:calc(16px + 24%)}.ta-chat b:last-of-type{right:16px}
+.ta-slots{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;padding:26px 22px;align-content:center}
+.ta-slots i{font-style:normal;font-size:13px;font-weight:700;text-align:center;padding:9px 0;border-radius:10px;color:#DCD5F0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.ta-slots i.on{background:var(--a);color:#0E0B18;border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 25%,transparent)}
+.ta-rows{display:grid!important;gap:10px;padding:20px 22px;align-content:start}
+.ta-rows i{position:relative;height:28px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.ta-rows i::before{content:"";position:absolute;left:10px;top:7px;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.ta-rows i::after{content:"";position:absolute;left:34px;top:11px;height:6px;width:45%;border-radius:3px;background:rgba(255,255,255,.22)}
+.ta-rows i.done::before{background:var(--a);border-color:var(--a)}
+.ta-rows i.done::after{background:rgba(255,255,255,.12)}
+.ta-rows em{position:absolute;right:20px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--a);box-shadow:0 0 0 6px color-mix(in srgb,var(--a) 22%,transparent);animation:taPulse 2.4s ease-out infinite}
+.ta-lessons i.lock::before{border-radius:3px}
+.ta-lessons s{position:absolute;left:22px;right:22px;bottom:18px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--a) 66%,rgba(255,255,255,.12) 66%)}
+.ta-phone{left:50%!important;right:auto!important;width:118px;margin-left:-59px;top:16px!important;bottom:-20px!important;border-radius:18px;border:3px solid #2C2A33;background:#F6F4FB;padding:12px 9px;display:grid!important;gap:7px;align-content:start}
+.ta-phone i{display:block;height:16px;border-radius:6px;background:#E3DEF0}
+.ta-phone .hero{height:34px;background:color-mix(in srgb,var(--a) 55%,#fff)}
+.ta-phone .row.on{background:color-mix(in srgb,var(--a) 35%,#fff)}
+.ta-phone .btn{height:18px;background:var(--a);margin-top:4px}
+.ta-grid{grid-template-columns:1fr 1fr}
+.ta-grid i{height:38px}.ta-grid i:nth-child(2){background:color-mix(in srgb,var(--a) 40%,#fff)}
+.ta-grid .btn{grid-column:1/-1}
+.ta-profile{grid-template-columns:repeat(3,1fr)}
+.ta-profile .ava{grid-column:1/-1;width:34px;height:34px;border-radius:50%;justify-self:center;background:var(--a)}
+.ta-profile .stat{height:24px}.ta-profile .row{grid-column:1/-1}
+.ta-nodes i{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.ta-nodes i:nth-of-type(1){left:14%}.ta-nodes i:nth-of-type(3){right:14%}
+.ta-nodes i.mid{left:50%;margin-left:-28px;width:56px;height:56px;margin-top:-28px;background:var(--a);border:0;box-shadow:0 0 22px color-mix(in srgb,var(--a) 60%,transparent)}
+.ta-nodes b{position:absolute;top:50%;height:2px;width:14%;background:repeating-linear-gradient(90deg,var(--a) 0 6px,transparent 6px 11px);animation:taFlow 1s linear infinite}
+.ta-nodes b:first-of-type{left:calc(14% + 50px)}.ta-nodes b:last-of-type{right:calc(14% + 50px)}
+.ta-browser{left:18px!important;right:18px!important;top:18px!important;bottom:-10px!important;border-radius:10px;background:#F3F0FF;padding:22px 14px 0;display:block}
+.ta-browser u{position:absolute;left:10px;top:8px;width:24px;height:6px;background:radial-gradient(circle at 3px 3px,#C4BCE0 2.5px,transparent 3px) 0 0/9px 6px repeat-x}
+.ta-browser b{display:block;height:9px;margin:8px 0;border-radius:5px;background:#D6CCFF;width:52%}
+.ta-browser b.h{height:14px;width:46%;background:var(--a)}
+.ta-browser b.s{width:34%}
+.ta-browser em{position:absolute;right:14px;top:24px;width:36%;height:62px;border-radius:8px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 50%,#fff),var(--a))}
+.ta-corp s{display:block;height:8px;margin:0 0 10px;border-radius:4px;background:linear-gradient(90deg,#D6CCFF 0 18%,transparent 18% 24%,#D6CCFF 24% 40%,transparent 40% 46%,#D6CCFF 46% 62%,transparent 62%)}
+.ta-corp .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ta-corp .cols i{height:46px;border-radius:8px;background:#E4DDFF}.ta-corp .cols i:first-child{background:color-mix(in srgb,var(--a) 45%,#fff)}
+.ta-tilda i{display:block;border-radius:8px;margin-bottom:8px}
+.ta-tilda .b1{height:34px;background:color-mix(in srgb,var(--a) 70%,#fff)}
+.ta-tilda .b2{height:24px;width:80%;background:#E1D9FF;margin-left:auto;margin-right:auto}
+.ta-tilda .b3{height:40px;background:repeating-linear-gradient(90deg,#E4DDFF 0 31%,transparent 31% 34.5%)}
+.ta-dash .bars{display:flex;align-items:flex-end;gap:8px;height:84px;padding:0 6px}
+.ta-dash .bars i{flex:1;border-radius:5px 5px 0 0;background:color-mix(in srgb,var(--a) 45%,#fff)}
+.ta-dash .bars i:nth-child(1){height:40%}.ta-dash .bars i:nth-child(2){height:62%}.ta-dash .bars i:nth-child(3){height:48%}.ta-dash .bars i:nth-child(4){height:80%;background:var(--a)}.ta-dash .bars i:nth-child(5){height:58%}.ta-dash .bars i:nth-child(6){height:92%;background:var(--a)}
+@keyframes taPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes taPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 50%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent}}
+@keyframes taFlow{to{background-position:11px 0}}
+
+/* проекты — каждый в своей плашке */
+.ab-sub .tg-project{border:1px solid rgba(20,15,36,.08);border-radius:var(--r-l);padding:36px;background:rgba(255,255,255,.82);box-shadow:0 30px 60px -36px rgba(60,40,140,.4)}
+.ab-sub .tg-project+.tg-project{margin-top:24px}
+.ab-sub .tg-project-tag{color:var(--violet)}
+
+/* блок цены: колонки не слипаются */
+.ab-sub .tg-cost{padding:52px}
+.ab-sub .tg-cost-bottom{gap:56px;margin:40px 0 36px}
+.ab-sub .tg-cost-bottom p{color:#CFC8E2}
+
+/* как работаем — как на главной */
+.ab-sub .how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.ab-sub .how-grid article{padding:28px;border-radius:var(--r-m);background:rgba(255,255,255,.8);border:1px solid rgba(20,15,36,.08);box-shadow:0 20px 40px -24px rgba(60,40,140,.3)}
+.ab-sub .how-grid article:first-child{background:var(--violet);color:#fff;border-color:var(--violet)}
+.ab-sub main .how-grid article:first-child p{color:#EEE8FF}
+.ab-sub .how-grid article:first-child .how-n{color:var(--lime)}
+.ab-sub .how-n{display:block;font-size:14px;font-weight:800;color:var(--violet);margin-bottom:28px}
+.ab-sub .how-grid h3{font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:700;margin:0}
+.ab-sub main .how-grid p{margin:12px 0 0;font-size:16px;line-height:1.55;color:var(--ink-muted)}
+
+@media (max-width:1100px){.ab-sub .how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .tcards,.ab-sub .how-grid{grid-template-columns:1fr}
+  .tcard{padding:22px}
+  .ab-sub .tg-project{padding:22px}
+  .ab-sub .tg-cost{padding:28px 20px}
+  .ab-sub .tg-cost-bottom{gap:24px}
+  .ab-sub main section p,.ab-sub main section li,.ab-sub main .tg-small,.ab-sub main .tg-section-intro{font-size:16.5px}
+}
