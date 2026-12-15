@@ -1,19 +1,20 @@
 // Генерирует хаб-страницы /services/, /kk/services/, /en/services/
 import fs from 'node:fs';
 import { siteHeader, siteFooter, chromeCss, chromeJs } from './lib/chrome.mjs';
+import { wrapPrices } from './lib/price.mjs';
 const L = {
   ru: { base:'', lang:'ru', loc:'ru_RU', home:'Главная', h1:'Услуги студии AB/digital', title:'Услуги: Telegram-боты, Mini Apps и сайты | AB/digital',
     desc:'Разработка Telegram-ботов от 70 000 ₸, Telegram Mini Apps от 500 000 ₸ и сайтов от 250 000 ₸ в Алматы и по всему Казахстану.',
-    lead:'Боты, Mini Apps и сайты для бизнеса в Казахстане. Выберите услугу, чтобы увидеть примеры, цены и сроки.', contact:'Написать в Telegram', langnav:'Язык сайта', more:'Подробнее', priv:'Политика конфиденциальности',
-    items:[['telegram-bots','Разработка Telegram-ботов','от 70 000 ₸','Заявки, запись клиентов, напоминания и интеграции.'],['telegram-mini-apps','Разработка Telegram Mini Apps','от 500 000 ₸','Каталоги, календари и кабинеты внутри Telegram.'],['website-development','Создание сайтов','от 250 000 ₸','Сайты на заказ в Алматы и по Казахстану.']] },
+    lead:'Боты, Mini Apps и сайты для бизнеса. Работаем удалённо с компаниями из разных стран. Выберите услугу, чтобы увидеть примеры, цены и сроки.', contact:'Написать в Telegram', langnav:'Язык сайта', more:'Подробнее', priv:'Политика конфиденциальности',
+    items:[['telegram-bots','Разработка Telegram-ботов','от 70 000 ₸','Заявки, запись клиентов, напоминания и интеграции.'],['telegram-mini-apps','Разработка Telegram Mini Apps','от 500 000 ₸','Каталоги, календари и кабинеты внутри Telegram.'],['website-development','Создание сайтов','от 250 000 ₸','Лендинги, сайты компаний и веб-сервисы.']] },
   kk: { base:'/kk', lang:'kk', loc:'kk_KZ', home:'Басты бет', h1:'AB/digital студиясының қызметтері', title:'Қызметтер: Telegram-боттар, Mini App және сайттар | AB/digital',
     desc:'Telegram-бот әзірлеу 70 000 ₸-ден, Telegram Mini App 500 000 ₸-ден және сайт 250 000 ₸-ден — Алматыда және бүкіл Қазақстанда.',
-    lead:'Қазақстандағы бизнеске арналған боттар, Mini App және сайттар. Мысалдар, баға мен мерзімді көру үшін қызметті таңдаңыз.', contact:'Telegram-да жазу', langnav:'Сайт тілі', more:'Толығырақ', priv:'Құпиялылық саясаты',
-    items:[['telegram-bots','Telegram-бот әзірлеу','70 000 ₸-ден','Өтінімдер, жазылу, еске салғыштар және интеграциялар.'],['telegram-mini-apps','Telegram Mini App әзірлеу','500 000 ₸-ден','Telegram ішіндегі каталог, күнтізбе және кабинеттер.'],['website-development','Сайт жасау','250 000 ₸-ден','Алматыда және Қазақстан бойынша тапсырыспен сайттар.']] },
+    lead:'Бизнеске арналған боттар, Mini App және сайттар. Әр елдің компанияларымен қашықтан жұмыс істейміз. Мысалдар, баға мен мерзімді көру үшін қызметті таңдаңыз.', contact:'Telegram-да жазу', langnav:'Сайт тілі', more:'Толығырақ', priv:'Құпиялылық саясаты',
+    items:[['telegram-bots','Telegram-бот әзірлеу','70 000 ₸-ден','Өтінімдер, жазылу, еске салғыштар және интеграциялар.'],['telegram-mini-apps','Telegram Mini App әзірлеу','500 000 ₸-ден','Telegram ішіндегі каталог, күнтізбе және кабинеттер.'],['website-development','Сайт жасау','250 000 ₸-ден','Лендингтер, компания сайттары және веб-сервистер.']] },
   en: { base:'/en', lang:'en', loc:'en_US', home:'Home', h1:'AB/digital services', title:'Services: Telegram Bots, Mini Apps and Websites | AB/digital',
     desc:'Telegram bot development from 70,000 ₸, Telegram Mini Apps from 500,000 ₸ and websites from 250,000 ₸ in Almaty and across Kazakhstan.',
-    lead:'Bots, Mini Apps and websites for businesses in Kazakhstan. Pick a service to see examples, prices and timelines.', contact:'Message on Telegram', langnav:'Site language', more:'Learn more', priv:'Privacy policy',
-    items:[['telegram-bots','Telegram bot development','from 70,000 ₸','Leads, bookings, reminders and integrations.'],['telegram-mini-apps','Telegram Mini App development','from 500,000 ₸','Catalogs, calendars and accounts inside Telegram.'],['website-development','Website development','from 250,000 ₸','Custom websites in Almaty and across Kazakhstan.']] },
+    lead:'Bots, Mini Apps and websites for business. We work remotely with companies from different countries. Pick a service to see examples, prices and timelines.', contact:'Message on Telegram', langnav:'Site language', more:'Learn more', priv:'Privacy policy',
+    items:[['telegram-bots','Telegram bot development','from 70,000 ₸','Leads, bookings, reminders and integrations.'],['telegram-mini-apps','Telegram Mini App development','from 500,000 ₸','Catalogs, calendars and accounts inside Telegram.'],['website-development','Website development','from 250,000 ₸','Landing pages, company websites and web services.']] },
 };
 const hre = ['ru','kk','en'].map(k=>`<link rel="alternate" hreflang="${k}" href="https://ab-digital.kz${L[k].base}/services/">`).join('')+`<link rel="alternate" hreflang="x-default" href="https://ab-digital.kz/services/">`;
 for (const [k,t] of Object.entries(L)) {
@@ -29,5 +30,5 @@ ${siteHeader(k, x => `${L[x].base}/services/`)}
 ${siteFooter(k)}${chromeJs}
 </body></html>
 `;
-  fs.writeFileSync(`site${t.base}/services/index.html`, html);
+  fs.writeFileSync(`site${t.base}/services/index.html`, wrapPrices(html));
 }

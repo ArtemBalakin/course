@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { siteHeader, siteFooter, chromeCss, chromeJs } from './lib/chrome.mjs';
 import { taskCard, ART_SETS } from './lib/art.mjs';
+import { wrapPrices } from './lib/price.mjs';
 
 const root = process.cwd();
 const domain = 'https://ab-digital.kz';
@@ -25,9 +26,9 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const attr = s => esc(s).replace(/"/g, '&quot;');
 
 const UI = {
-  ru: { home: 'Главная', skip: 'К содержанию', estimate: 'Получить оценку в Telegram', write: 'Написать в Telegram', others: 'Другие услуги', faq: 'Вопросы перед заказом', how: 'Как мы работаем', switchTitle: 'Язык сайта', privacy: 'Политика конфиденциальности', eyebrow: 'АЛМАТЫ · КАЗАХСТАН · УДАЛЁННО', kicker: 'AB/DIGITAL · КАЗАХСТАН', topBots: 'Обсудить бота', topProject: 'Обсудить проект', names: { 'telegram-bots': 'Разработка Telegram-ботов на заказ в Казахстане', 'telegram-mini-apps': 'Разработка Telegram Mini Apps для бизнеса', 'website-development': 'Создание сайтов на заказ в Алматы и Казахстане' } },
-  kk: { home: 'Басты бет', skip: 'Мазмұнға өту', estimate: 'Telegram арқылы бағалау алу', write: 'Telegram-ға жазу', others: 'Басқа қызметтер', faq: 'Тапсырыс алдындағы сұрақтар', how: 'Біз қалай жұмыс істейміз', switchTitle: 'Сайт тілі', privacy: '', eyebrow: 'АЛМАТЫ · ҚАЗАҚСТАН · ҚАШЫҚТАН', kicker: 'AB/DIGITAL · ҚАЗАҚСТАН', topBots: 'Ботты талқылау', topProject: 'Жобаны талқылау', names: { 'telegram-bots': 'Қазақстанда тапсырыс бойынша Telegram-бот әзірлеу', 'telegram-mini-apps': 'Бизнеске арналған Telegram Mini App әзірлеу', 'website-development': 'Алматы мен Қазақстанда тапсырыс бойынша сайт жасау' } },
-  en: { home: 'Home', skip: 'Skip to content', estimate: 'Get an estimate on Telegram', write: 'Message us on Telegram', others: 'Other services', faq: 'Questions before you order', how: 'How we work', switchTitle: 'Site language', privacy: '', eyebrow: 'ALMATY · KAZAKHSTAN · REMOTE', kicker: 'AB/DIGITAL · KAZAKHSTAN', topBots: 'Discuss a bot', topProject: 'Discuss a project', names: { 'telegram-bots': 'Custom Telegram bot development in Kazakhstan', 'telegram-mini-apps': 'Telegram Mini App development for business', 'website-development': 'Custom website development in Almaty and Kazakhstan' } },
+  ru: { home: 'Главная', skip: 'К содержанию', estimate: 'Получить оценку в Telegram', write: 'Написать в Telegram', others: 'Другие услуги', faq: 'Вопросы перед заказом', how: 'Как мы работаем', switchTitle: 'Язык сайта', privacy: 'Политика конфиденциальности', eyebrow: 'АЛМАТЫ · КАЗАХСТАН · УДАЛЁННО', kicker: 'AB/DIGITAL · КАЗАХСТАН', topBots: 'Обсудить бота', topProject: 'Обсудить проект', names: { 'telegram-bots': 'Разработка Telegram-ботов на заказ', 'telegram-mini-apps': 'Разработка Telegram Mini Apps для бизнеса', 'website-development': 'Создание сайтов на заказ' } },
+  kk: { home: 'Басты бет', skip: 'Мазмұнға өту', estimate: 'Telegram арқылы бағалау алу', write: 'Telegram-ға жазу', others: 'Басқа қызметтер', faq: 'Тапсырыс алдындағы сұрақтар', how: 'Біз қалай жұмыс істейміз', switchTitle: 'Сайт тілі', privacy: '', eyebrow: 'АЛМАТЫ · ҚАЗАҚСТАН · ҚАШЫҚТАН', kicker: 'AB/DIGITAL · ҚАЗАҚСТАН', topBots: 'Ботты талқылау', topProject: 'Жобаны талқылау', names: { 'telegram-bots': 'Тапсырыс бойынша Telegram-бот әзірлеу', 'telegram-mini-apps': 'Бизнеске арналған Telegram Mini App әзірлеу', 'website-development': 'Тапсырыс бойынша сайт жасау' } },
+  en: { home: 'Home', skip: 'Skip to content', estimate: 'Get an estimate on Telegram', write: 'Message us on Telegram', others: 'Other services', faq: 'Questions before you order', how: 'How we work', switchTitle: 'Site language', privacy: '', eyebrow: 'ALMATY · KAZAKHSTAN · REMOTE', kicker: 'AB/DIGITAL · KAZAKHSTAN', topBots: 'Discuss a bot', topProject: 'Discuss a project', names: { 'telegram-bots': 'Custom Telegram bot development', 'telegram-mini-apps': 'Telegram Mini App development for business', 'website-development': 'Custom website development' } },
 };
 
 const kkFont = lang => lang === 'kk' ? '<link rel="stylesheet" href="/assets/sabina-kk-font.css?v=20261035">' : '';
@@ -44,12 +45,12 @@ const sites = {
     title: 'Создание сайтов в Алматы: цены от 250 000 ₸ | AB/digital',
     desc: 'Создание сайтов в Алматы и Казахстане: лендинг от 250 000 ₸, корпоративный сайт от 500 000 ₸. Дизайн, адаптация для телефона, базовое SEO и запуск на вашем домене.',
     ogTitle: 'Создание сайтов на заказ в Алматы и Казахстане',
-    lead: 'Сайт, который объясняет, чем вы занимаетесь, и приводит заявки. Делаем лендинги и корпоративные сайты для бизнеса в Алматы и по всему Казахстану, а для сложных задач разрабатываем веб-сервисы.',
+    lead: 'Сайт, который объясняет, чем вы занимаетесь, и приводит заявки. Делаем лендинги и корпоративные сайты для бизнеса из Казахстана, России и других стран, а для сложных задач разрабатываем веб-сервисы.',
     facts: [['от 250 000 ₸', 'лендинг'], ['2–4 недели', 'срок лендинга'], ['Рус + каз', 'языки по запросу']],
     anchor: 'Какой сайт нужен ↓', crumb: 'Создание сайтов',
     kindsH: 'Какой сайт вам нужен и сколько он стоит',
     kinds: [['Лендинг', 'от 250 000 ₸', '2–4 недели', 'Одна страница под конкретное предложение или рекламу: оффер, примеры работ, форма заявки.', 'Когда нужно проверить спрос или запустить рекламу.'], ['Корпоративный сайт', 'от 500 000 ₸', '4–8 недель при готовых материалах, 2–3 месяца с нуля', 'Несколько страниц: услуги, о компании, проекты и контакты.', 'Когда направлений несколько и нужен поиск.'], ['Сайт на Tilda', 'по оценке', 'срок зависит от объёма', 'Быстрый запуск и редактирование контента без разработчика. Ограничения платформы обсудим заранее.', 'Когда важна скорость и вы сами правите тексты.'], ['Веб-сервис', 'по оценке', 'от 3 месяцев', 'Личные кабинеты, своя бизнес-логика и интеграции, которые выходят за рамки конструктора.', 'Когда сайта-визитки недостаточно.']],
-    note: 'Цены на создание сайтов в Алматы и других городах Казахстана одинаковые, указаны в тенге и «от»: итог зависит от числа страниц, дизайна, контента и интеграций. Домен, хостинг и поддержка обсуждаются отдельно.',
+    note: 'Цены указаны «от»: итог зависит от числа страниц, дизайна, контента и интеграций. Домен, хостинг и поддержка обсуждаются отдельно.',
     inclH: 'Что входит в цену', inclCols: [['Входит', ['Структура и дизайн.', 'Адаптация под телефон.', 'Формы заявок.', 'Базовая SEO-настройка: адреса страниц, заголовки, описания, карта сайта.', 'Запуск на вашем домене и инструкция.']], ['Оплачивается отдельно', ['Домен и хостинг.', 'Платные сервисы вроде CRM и рассылок.', 'Поддержка после запуска.', 'Реклама и продвижение.']], ['Чего сайт не сделает', ['Не поднимется в поиске сразу: позиции определяют поисковые системы, нужно время.', 'Не заменит рекламу.', 'Не продаст, если предложение непонятно. Сначала формулируем его.']]],
     exH: 'Примеры сайтов', exP: 'Сайты, которые мы сделали, и платформы, в разработке которых участвовали.', exLink: 'Telegram-продукты и другие проекты на главной',
     exNote: 'N3 и iSpace — продукты этих компаний, мы участвовали в их разработке. На снимках — их публичные сайты.',
@@ -69,7 +70,7 @@ const sites = {
       ['Конструктор вроде Tilda или индивидуальная разработка?', 'Конструктор подходит для быстрого запуска и простого сайта, который вы редактируете сами. Индивидуальная разработка нужна для интеграций, личных кабинетов и полного контроля над скоростью и SEO. Подскажем вариант после разбора задачи.'],
       ['Можно ли сделать сайт на русском и казахском?', 'Да, но языки лучше заложить сразу: адреса страниц, переключатель и разметка языковых версий. Тексты на двух языках увеличивают объём работ, поэтому учитываем их в оценке.'],
       ['Можно ли подключить CRM, аналитику и уведомления?', 'Да, если сервис даёт способ подключения. Заявки можно отправлять сотруднику в Telegram, в CRM или по почте, а для аналитики подключить счётчики посещений и событий.'],
-      ['Вы работаете только в Алматы?', 'Студия находится в Алматы, но работаем с компаниями по всему Казахстану. Задачу обсуждаем в Telegram или по телефону, сайт запускаем на вашем домене.'],
+      ['Вы работаете с компаниями из других стран?', 'Да. Работаем удалённо с компаниями из Казахстана, России и других стран. Задачу обсуждаем в Telegram или по телефону, сайт запускаем на вашем домене.'],
       ['Сколько стоит поддержка после запуска?', 'Зависит от объёма: правки контента, обновления, мониторинг, новые страницы. Её обсуждаем отдельно и фиксируем заранее, чтобы расходы после запуска не были сюрпризом.'],
     ],
     contactH: 'Обсудим ваш проект', contactP: 'Расскажите о задаче и нужном результате. Поможем определить подходящий формат и объём разработки.',
@@ -78,12 +79,12 @@ const sites = {
     title: 'Алматыда сайт жасау: 250 000 ₸-ден | AB/digital',
     desc: 'Алматы мен Қазақстанда сайт жасау: лендинг 250 000 ₸-ден, корпоративтік сайт 500 000 ₸-ден. Дизайн, телефонға бейімдеу, базалық SEO және өз доменіңізде іске қосу.',
     ogTitle: 'Алматы мен Қазақстанда тапсырыс бойынша сайт жасау',
-    lead: 'Сіз немен айналысатыныңызды түсіндіріп, өтінімдер әкелетін сайт. Алматыдағы және бүкіл Қазақстандағы бизнеске лендингтер мен корпоративтік сайттар жасаймыз, ал күрделі міндеттер үшін веб-сервистер әзірлейміз.',
+    lead: 'Сіз немен айналысатыныңызды түсіндіріп, өтінімдер әкелетін сайт. Қазақстан, Ресей және басқа елдердегі бизнеске лендингтер мен корпоративтік сайттар жасаймыз, ал күрделі міндеттер үшін веб-сервистер әзірлейміз.',
     facts: [['250 000 ₸-ден', 'лендинг'], ['2–4 апта', 'лендинг мерзімі'], ['Қаз + орыс', 'тілдер сұрау бойынша']],
     anchor: 'Қандай сайт керек ↓', crumb: 'Сайт жасау',
     kindsH: 'Сізге қандай сайт керек және ол қанша тұрады',
     kinds: [['Лендинг', '250 000 ₸-ден', '2–4 апта', 'Нақты ұсыныс немесе жарнама үшін бір бет: ұсыныс, жұмыс мысалдары және өтінім формасы.', 'Сұранысты тексеру немесе жарнаманы іске қосу керек болғанда.'], ['Корпоративтік сайт', '500 000 ₸-ден', 'материалдар дайын болса 4–8 апта, нөлден бастағанда 2–3 ай', 'Бірнеше бет: қызметтер, компания туралы, жобалар және байланыс.', 'Бағыттар бірнешеу болып, іздеу арқылы клиент керек болғанда.'], ['Tilda-дағы сайт', 'бағалау бойынша', 'мерзімі көлемге байланысты', 'Жылдам іске қосу және мазмұнды әзірлеушісіз өңдеу. Платформаның шектеулерін алдын ала талқылаймыз.', 'Жылдамдық маңызды және мәтінді өзіңіз түзететін болғанда.'], ['Веб-сервис', 'бағалау бойынша', '3 айдан бастап', 'Жеке кабинеттер, өз бизнес-логикасы және конструктор мүмкіндігінен асатын интеграциялар.', 'Визитка сайт жеткіліксіз болғанда.']],
-    note: 'Алматыда және Қазақстанның басқа қалаларында сайт жасау бағасы бірдей, теңгемен және «бастап» деп көрсетілген: түпкілікті баға беттер санына, дизайнға, мазмұнға және интеграцияға байланысты. Домен, хостинг және қолдау бөлек талқыланады.',
+    note: 'Баға «бастап» деп көрсетілген: түпкілікті баға беттер санына, дизайнға, мазмұнға және интеграцияға байланысты. Домен, хостинг және қолдау бөлек талқыланады.',
     inclH: 'Бағаға не кіреді', inclCols: [['Кіреді', ['Құрылым және дизайн.', 'Телефонға бейімдеу.', 'Өтінім формалары.', 'Базалық SEO баптауы: бет мекенжайлары, тақырыптар, сипаттамалар, сайт картасы.', 'Сіздің доменіңізде іске қосу және нұсқаулық.']], ['Бөлек төленеді', ['Домен және хостинг.', 'CRM және жіберу сияқты ақылы сервистер.', 'Іске қосқаннан кейінгі қолдау.', 'Жарнама және жылжыту.']], ['Сайт не істемейді', ['Іздеуде бірден көтерілмейді: орындарды іздеу жүйелері анықтайды, уақыт қажет.', 'Жарнаманың орнын баспайды.', 'Ұсыныс түсініксіз болса, сатпайды. Алдымен ұсынысты тұжырымдаймыз.']]],
     exH: 'Сайт мысалдары', exP: 'Біз жасаған сайттар және әзірлеуіне қатысқан платформалар.', exLink: 'Telegram өнімдері мен басқа жобалар басты бетте',
     exNote: 'N3 және iSpace — осы компаниялардың өнімдері, біз оларды әзірлеуге қатыстық. Суреттерде олардың ашық сайттары көрсетілген.',
@@ -103,7 +104,7 @@ const sites = {
       ['Tilda сияқты конструктор ма, әлде жеке әзірлеу ме?', 'Конструктор жылдам іске қосуға және өзіңіз өңдейтін қарапайым сайтқа жарайды. Жеке әзірлеу интеграцияға, жеке кабинеттерге және жылдамдық пен SEO-ны толық бақылауға керек. Міндетті талдағаннан кейін нұсқаны ұсынамыз.'],
       ['Сайтты қазақ және орыс тілдерінде жасауға бола ма?', 'Иә, бірақ тілдерді бірден жоспарлаған жөн: бет мекенжайлары, ауыстырғыш және тіл нұсқаларының белгіленуі. Екі тілдегі мәтін жұмыс көлемін арттырады, сондықтан оны бағалауда ескереміз.'],
       ['CRM, аналитика және хабарландыруларды қосуға бола ма?', 'Иә, егер сервис қосылу тәсілін берсе. Өтінімдерді қызметкерге Telegram-ға, CRM-ге немесе поштаға жіберуге болады, ал аналитика үшін келу және оқиға есептегіштерін қосуға болады.'],
-      ['Тек Алматыда жұмыс істейсіздер ме?', 'Студия Алматыда орналасқан, бірақ бүкіл Қазақстандағы компаниялармен жұмыс істейміз. Міндетті Telegram-да немесе телефон арқылы талқылаймыз, сайтты өз доменіңізде іске қосамыз.'],
+      ['Басқа елдердегі компаниялармен жұмыс істейсіздер ме?', 'Иә. Қазақстан, Ресей және басқа елдердегі компаниялармен қашықтан жұмыс істейміз. Міндетті Telegram-да немесе телефон арқылы талқылаймыз, сайтты өз доменіңізде іске қосамыз.'],
       ['Іске қосқаннан кейінгі қолдау қанша тұрады?', 'Көлемге байланысты: мазмұнды түзету, жаңарту, мониторинг, жаңа беттер. Оны бөлек талқылап, алдын ала бекітеміз, сондықтан іске қосқаннан кейінгі шығын күтпеген жағдай болмайды.'],
     ],
     contactH: 'Жобаңызды талқылайық', contactP: 'Міндет пен қажетті нәтиже туралы айтып беріңіз. Қолайлы формат пен әзірлеу көлемін анықтауға көмектесеміз.',
@@ -112,12 +113,12 @@ const sites = {
     title: 'Website Development in Almaty: from 250,000 ₸ | AB/digital',
     desc: 'Website development in Almaty and Kazakhstan: landing pages from 250,000 ₸, corporate sites from 500,000 ₸. Design, mobile layout, basic SEO and launch on your domain.',
     ogTitle: 'Custom Website Development in Almaty and Kazakhstan',
-    lead: 'A website that explains what you do and brings in enquiries. We build landing pages and corporate sites for businesses in Almaty and across Kazakhstan, and develop web services for more complex tasks.',
+    lead: 'A website that explains what you do and brings in enquiries. We build landing pages and corporate sites for businesses in Kazakhstan, Russia and other countries, and develop web services for more complex tasks.',
     facts: [['from 250,000 ₸', 'landing page'], ['2–4 weeks', 'landing page timeline'], ['RU + KK', 'languages on request']],
     anchor: 'Which website you need ↓', crumb: 'Website development',
     kindsH: 'Which website you need and what it costs',
     kinds: [['Landing page', 'from 250,000 ₸', '2–4 weeks', 'One page for a specific offer or ad campaign: the offer, work examples and an enquiry form.', 'When you need to test demand or launch ads.'], ['Corporate website', 'from 500,000 ₸', '4–8 weeks with ready materials, 2–3 months from scratch', 'Several pages: services, about the company, projects and contacts.', 'When you have several services and need search traffic.'], ['Tilda website', 'on estimate', 'timeline depends on scope', 'Fast launch and content editing without a developer. We discuss the platform limits in advance.', 'When speed matters and you edit texts yourself.'], ['Web service', 'on estimate', 'from 3 months', 'User accounts, custom business logic and integrations beyond what a site builder can do.', 'When a brochure site is not enough.']],
-    note: 'Website prices are the same in Almaty and other cities of Kazakhstan, shown in tenge as starting prices: the total depends on the number of pages, design, content and integrations. Domain, hosting and support are discussed separately.',
+    note: 'Prices are starting prices: the total depends on the number of pages, design, content and integrations. Domain, hosting and support are discussed separately.',
     inclH: 'What the price includes', inclCols: [['Included', ['Structure and design.', 'Mobile layout.', 'Enquiry forms.', 'Basic SEO setup: page URLs, titles, descriptions, sitemap.', 'Launch on your domain and instructions.']], ['Paid separately', ['Domain and hosting.', 'Paid services such as CRM and mailing tools.', 'Support after launch.', 'Advertising and promotion.']], ['What a website will not do', ['It will not rank in search immediately: search engines decide positions, and it takes time.', 'It will not replace advertising.', 'It will not sell if the offer is unclear. We formulate the offer first.']]],
     exH: 'Website examples', exP: 'Websites we built and platforms we helped develop.', exLink: 'Telegram products and other projects on the home page',
     exNote: 'N3 and iSpace are products of those companies; we took part in their development. The screenshots show their public websites.',
@@ -137,7 +138,7 @@ const sites = {
       ['A builder like Tilda or custom development?', 'A builder suits a quick launch and a simple site you edit yourself. Custom development is needed for integrations, accounts and full control over speed and SEO. We suggest an option after reviewing the task.'],
       ['Can the website be in Russian and Kazakh?', 'Yes, but plan the languages from the start: page URLs, a switcher and language version markup. Texts in two languages increase the scope, so we include them in the estimate.'],
       ['Can you connect a CRM, analytics and notifications?', 'Yes, if the service provides a way to connect. Enquiries can go to staff on Telegram, to a CRM or by email, and analytics can use visit and event counters.'],
-      ['Do you work only in Almaty?', 'The studio is based in Almaty, but we work with companies across Kazakhstan. We discuss the task on Telegram or by phone and launch the website on your domain.'],
+      ['Do you work with companies from other countries?', 'Yes. We work remotely with companies from Kazakhstan, Russia and other countries. We discuss the task on Telegram or by phone and launch the website on your domain.'],
       ['How much does support after launch cost?', 'It depends on the scope: content edits, updates, monitoring, new pages. We discuss it separately and fix it in advance so costs after launch are not a surprise.'],
     ],
     contactH: 'Let us discuss your project', contactP: 'Tell us about the task and the result you need. We will help you choose the right format and scope.',
@@ -485,7 +486,7 @@ for (const lang of LANGS) {
   const out = (slug, html) => {
     const file = path.join(root, 'site', lang === 'ru' ? '' : lang, 'services', slug, 'index.html');
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, html);
+    fs.writeFileSync(file, wrapPrices(html));
     console.log('wrote', path.relative(root, file));
   };
   out('telegram-bots', botsPage(lang, bots[lang]));

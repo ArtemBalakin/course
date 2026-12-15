@@ -75,3 +75,28 @@
   }
 
 })();
+
+/* Цены по стране посетителя: ₸ — Казахстан, ₽ — Россия, $ — остальные.
+ * Страна берётся из часового пояса браузера, IP не используется. В HTML и Schema.org цены остаются в тенге.
+ * Курсы округлённые: поменять здесь и поднять ?v= у ab.js. Проверка: ?cur=kzt|rub|usd */
+(function(){
+  var RATE={rub:6.25,usd:500};
+  var els=document.querySelectorAll('[data-kzt]');
+  if(!els.length)return;
+  var cur=(new URLSearchParams(location.search).get('cur')||'').toLowerCase();
+  if(!RATE[cur]&&cur!=='kzt'){
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    var KZ=/^Asia\/(Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda)$/;
+    var RU=/^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
+    cur=document.documentElement.lang==='kk'||KZ.test(tz)?'kzt':RU.test(tz)?'rub':'usd';
+  }
+  if(cur==='kzt')return;
+  var en=document.documentElement.lang==='en';
+  var fmt=function(n){return en?n.toLocaleString('en-US'):String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+  els.forEach(function(el){
+    var v=+el.getAttribute('data-kzt')/RATE[cur];
+    if(cur==='rub'){v=Math.round(v/1000)*1000;el.textContent=fmt(v)+' ₽'}
+    else{v=v>=1000?Math.round(v/50)*50:Math.round(v/10)*10;el.textContent='$'+fmt(v)}
+    el.setAttribute('title',(+el.getAttribute('data-kzt')).toLocaleString('ru-RU')+' ₸');
+  });
+})();
