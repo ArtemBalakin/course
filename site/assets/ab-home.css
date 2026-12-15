@@ -47,7 +47,7 @@ h1{margin-top:22px;font-size:clamp(38px,4.6vw,64px);line-height:1.04;letter-spac
 .phone::after{content:"";position:absolute;right:-5px;top:25%;width:2.5px;height:10%;border-radius:0 2px 2px 0;background:#4a4752}
 .scr{position:relative;border-radius:12.5%/5.8%;overflow:hidden;background:#000;isolation:isolate}
 .scr>img{width:100%;height:auto;position:relative;z-index:2}
-.s-view{position:relative;overflow:hidden}
+.s-view{position:relative;overflow:hidden;background-size:100% 100%;background-repeat:no-repeat}
 .s-mid{width:100%;height:auto;will-change:transform}
 
 /* sections */
@@ -95,10 +95,10 @@ h1{margin-top:22px;font-size:clamp(38px,4.6vw,64px);line-height:1.04;letter-spac
 .js .case.is-in{opacity:1;transform:none}
 
 /* promo: стеклянная карточка со свечением снизу */
-.promo{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:20px;padding:56px;border-radius:var(--r-l);background:radial-gradient(90% 120% at 50% 130%,#E9E2FF 0%,#9B7DFF 30%,#4D2FD0 55%,#1B1438 85%);border:1px solid rgba(255,255,255,.14);isolation:isolate}
+.promo{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:20px;padding:56px;border-radius:var(--r-l);background:radial-gradient(90% 120% at 50% 130%,#E9E2FF 0%,#9B7DFF 30%,#4D2FD0 55%,#1B1438 85%);border:0;isolation:isolate}
 .promo-copy{position:relative;z-index:1}
 .promo p{margin:14px 0 28px;font-size:18px;color:#E2DBFF;max-width:28em}
-.promo-rings{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.promo-rings{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 35%,transparent 70%);mask-image:linear-gradient(to top,#000 35%,transparent 70%)}
 .promo-rings i{position:absolute;left:50%;bottom:-60%;width:900px;aspect-ratio:1;margin-left:-450px;border-radius:50%;border:1px solid rgba(255,255,255,.16);animation:ring 9s ease-in-out infinite}
 .promo-rings i:nth-child(2){width:650px;margin-left:-325px;bottom:-45%;animation-delay:-3s}
 .promo-rings i:nth-child(3){width:420px;margin-left:-210px;bottom:-32%;animation-delay:-6s}
@@ -272,7 +272,5 @@ h1{margin-top:22px;font-size:clamp(38px,4.6vw,64px);line-height:1.04;letter-spac
 .anchor{position:relative;top:-90px;display:block;height:0}
 .foot p a{color:inherit;text-decoration:none}
 .foot p a:hover{color:var(--ink)}
-.tg-copy{justify-self:start;padding:0;border:0;background:none;color:var(--muted);font:600 14px var(--f);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.tg-copy:hover{color:var(--text)}
 .status[data-state="success"]{color:var(--lime)}
 .status[data-state="sending"]{color:var(--muted)}

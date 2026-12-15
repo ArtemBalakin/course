@@ -17,18 +17,23 @@
   }
 
   // Phones: шапка и нижняя панель неподвижны, лента между ними плавно листается вниз,
-  // как запись экрана. Последний кадр ленты повторяет первый, поэтому возврат в начало не виден.
+  // как запись экрана. У лент Mini App последний кадр повторяет первый; у чатов (data-loop="fade") обои стоят на месте, а сообщения в конце гаснут и начинаются сначала.
   const cases=[...document.querySelectorAll('.case')];
   const phones=[...document.querySelectorAll('[data-scroll]')];
   const EASE='transform 1.4s cubic-bezier(.45,.05,.2,1)';
   function step(ph){
+    if(ph._hold){ph._hold=false;return;}
     const view=ph._view,mid=ph._mid,H=mid.offsetHeight,V=view.offsetHeight;
     if(!H||!V)return;
     const loop=(H-V)/H*100,stepPct=V/H*100*0.45;
     let f=ph._f+stepPct;
     if(f>=loop-0.5){
       f=loop;
-      setTimeout(()=>{mid.style.transition='none';mid.style.transform='translateY(0)';ph._f=0;void mid.offsetHeight;mid.style.transition=EASE;},1600);
+      if(view.dataset.loop==='fade'){
+        // чат: в конце ленты сообщения гаснут и лента начинается заново, обои остаются на месте
+        setTimeout(()=>{mid.style.transition='opacity .45s ease';mid.style.opacity='0';},1500);
+        setTimeout(()=>{mid.style.transition='none';mid.style.transform='translateY(0)';ph._f=0;void mid.offsetHeight;mid.style.transition='opacity .45s ease';mid.style.opacity='1';ph._hold=true;setTimeout(()=>{mid.style.transition=EASE;},500);},2000);
+      }else setTimeout(()=>{mid.style.transition='none';mid.style.transform='translateY(0)';ph._f=0;void mid.offsetHeight;mid.style.transition=EASE;},1600);
     }
     ph._f=f;mid.style.transform='translateY(-'+f.toFixed(3)+'%)';
   }

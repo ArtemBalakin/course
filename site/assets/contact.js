@@ -10,7 +10,6 @@
   const submit=form.querySelector('button[type="submit"]');
   const label=submit?.querySelector('.contact-submit-label');
   const status=document.getElementById('ab-contact-status');
-  const alternative=document.getElementById('ab-contact-telegram-copy');
   let submitting=false;
 
   function announce(message,state){
@@ -61,27 +60,6 @@
     return result.saved===true;
   }
 
-  async function copyTelegramText(){
-    const f=currentFields();
-    if(!f.name||!f.contact||!f.details){announce(tr('Сначала заполните имя, контакт и описание задачи.'),'error');return;}
-    const message=[
-      'Заявка AB/digital','Имя: '+f.name,'Контакт: '+f.contact,
-      'Услуга: '+f.service,'Задача: '+f.details,
-      'Источник: '+f.source,'UTM: '+[f.utm_source,f.utm_medium,f.utm_campaign].filter(Boolean).join(' / ')
-    ].join('\n');
-    // Open synchronously to avoid popup blockers; the customer must paste and send.
-    window.abTrack?.('telegram_click');
-    window.open('https://t.me/ArtemBalakin','_blank','noopener,noreferrer');
-    try{
-      await navigator.clipboard.writeText(message);
-      announce(tr('Текст заявки скопирован. Вставьте его в чат Telegram и отправьте.'),'idle');
-    }catch{
-      announce(tr('Telegram открыт. Скопируйте описание задачи из формы и отправьте его в чат.'),'idle');
-    }
-  }
-
-  alternative?.addEventListener('click',copyTelegramText);
-
   form.addEventListener('submit',async function(event){
     if(!('fetch' in window))return; // Native POST without JavaScript.
     event.preventDefault();
@@ -101,7 +79,7 @@
       delete form.dataset.requestId;
       announce(tr('Заявка надёжно сохранена. Мы скоро свяжемся с вами.'),'success');
     }else{
-      announce(tr('Не удалось подтвердить доставку заявки. Данные остались в форме. Используйте кнопку отправки в Telegram ниже.'),'error');
+      announce(tr('Не удалось подтвердить доставку заявки. Данные остались в форме. Попробуйте ещё раз или напишите нам в Telegram.'),'error');
     }
 
     submitting=false;

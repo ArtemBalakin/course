@@ -177,11 +177,7 @@
   "Проверьте интернет-соединение и повторите попытку.": "Check your internet connection and try again.",
   " Если проблема повторится, напишите нам в Telegram: @ArtemBalakin.": " If the issue persists, message us on Telegram: @ArtemBalakin.",
   "Отправить копию через Telegram ↗": "Send a copy via Telegram ↗",
-  "Сначала заполните имя, контакт и описание задачи.": "First enter your name, contact details and project description.",
-  "Текст заявки скопирован. Вставьте его в чат Telegram и отправьте.": "Your inquiry was copied. Paste it into the Telegram chat and send it.",
-  "Telegram открыт. Скопируйте описание задачи из формы и отправьте его в чат.": "Telegram is open. Copy your project description from the form and send it in chat.",
   "Заявка надёжно сохранена. Мы скоро свяжемся с вами.": "Your inquiry is safely stored. We will be in touch soon.",
-  "Не удалось подтвердить доставку заявки. Данные остались в форме. Используйте кнопку отправки в Telegram ниже.": "We could not confirm delivery. Your details are still in the form. Please use the Telegram option below.",
   "и цифровые продукты.": "and digital products.",
   "Создаём удобные онлайн-сервисы для бизнеса: от простых решений до сложных систем с автоматизацией и интеграциями. Берём на себя весь процесс — от идеи до запуска и поддержки.": "We build convenient online services for business, from simple solutions to complex systems with automation and integrations. We take care of the whole process, from idea to launch and support.",
   "Сайты,": "Websites,",
@@ -359,7 +355,6 @@
   "Опишите задачу": "Describe the task",
   "Отправляя форму, вы соглашаетесь с": "By sending the form you agree to the",
   "политикой конфиденциальности": "privacy policy",
-  "Отправить копию через Telegram": "Send a copy via Telegram",
   "Политика конфиденциальности": "Privacy policy",
   "AB/digital — на главную": "AB/digital — home",
   "Latina Solo — страница курса": "Latina Solo — course page",
@@ -379,5 +374,7 @@
   "Telegram, телефон или email": "Telegram, phone or email",
   "Что хотите сделать, для кого и к какому сроку": "What you want to build, for whom and by when",
   "Документы": "Documents",
-  "Закрыть меню": "Close menu"
+  "Закрыть меню": "Close menu",
+  "Не удалось подтвердить доставку заявки. Данные остались в форме. Попробуйте ещё раз или напишите нам в Telegram.": "We couldn't confirm your request was delivered. Your details are still in the form. Please try again or message us on Telegram.",
+  "Связаться в Telegram": "Message us on Telegram"
 }
