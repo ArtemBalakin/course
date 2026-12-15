@@ -85,6 +85,24 @@ function languageSwitcher(current){
   return '<nav class="lang-switch" aria-label="'+current.switchTitle+'">'+switcher+'</nav>';
 }
 
+// Неразрывный пробел после коротких предлогов и союзов и перед тире, только в тексте (не в атрибутах и скриптах).
+function typography(html,russian){
+  const short=/(^|[\s>(«])(в|во|и|а|с|со|к|ко|о|об|у|на|по|за|от|до|из|не|но|для|без|или|что|как|при|под|над|ни|же|вы|мы|это) (?=\S)/giu;
+  let skip=false;
+  return html.split(/(<[^>]+>)/).map(part=>{
+    if(part.startsWith('<')){
+      if(/^<(script|style|svg|title)\b/i.test(part))skip=true;
+      if(/^<\/(script|style|svg|title)>/i.test(part))skip=false;
+      return part;
+    }
+    if(skip)return part;
+    let t=part.replace(/Mini (Apps?)/g,'Mini\u00a0$1');
+    if(!russian)return t;
+    for(let i=0;i<2;i++)t=t.replace(short,(m,pre,w)=>pre+w+'\u00a0');
+    return t.replace(/ —/g,'\u00a0—');
+  }).join('');
+}
+
 const outFiles=[];
 for(const locale of Object.values(locales)){
   const dictionary=locale.lang==='ru'?{}:JSON.parse(fs.readFileSync(path.join(root,'scripts/i18n/'+locale.lang+'.json'),'utf8'));
@@ -104,11 +122,11 @@ for(const locale of Object.values(locales)){
   // global href="/" rewrite mistakenly changes the RU option on /kk/ and /en/.
   html=html.replaceAll('href="/#','href="'+locale.path+'#');
   html=html.replaceAll('href="/"','href="'+locale.path+'"');
-  html=html.replace('<button class="nav-toggle"',languageSwitcher(locale)+'<button class="nav-toggle"');
+  html=html.replaceAll('<!--lang-->',languageSwitcher(locale));
+  html=typography(html,locale.lang==='ru');
   html=html.replace('</body>','</body>');
   if(locale.lang!=='ru'){
-    html=html.replace('<script src="/assets/site.js?v=20261208-speakup" defer></script>',
-      '<script src="/assets/i18n-'+locale.lang+'.js?v=20261208" defer></script><script src="/assets/site.js?v=20261208-speakup" defer></script>');
+    html=html.replace(/<script src="\/assets\/ab\.js[^"]*" defer><\/script>/,m=>'<script src="/assets/i18n-'+locale.lang+'.js?v=20261216" defer></script>'+m);
     // Verify that every Russian source phrase has an explicit translation.
     // Kazakh uses Cyrillic too, so looking for Cyrillic in the output is incorrect.
     const untranslatedTexts=[...template.matchAll(/>([^<>]+)</g)].map(m=>m[1].trim())

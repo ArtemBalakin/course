@@ -1,0 +1,114 @@
+/* AB/digital — внутренние страницы (услуги, документы) в стиле главной.
+ * Подключается после site.css / telegram-bots.css / services.css и ab.css, перекрашивает их разметку:
+ * контент — светлая лавандовая панель, первый экран и акцентные блоки — тёмные со свечением. */
+.ab-sub{background:var(--page);font-family:var(--f);color:var(--ink)}
+.ab-sub main{--muted:#565072;--paper:#fff;--navy:#0E0B18;--cream:#F7F5FF;color:var(--ink)}
+.ab-sub .wrap{max-width:none}
+
+/* главная панель контента */
+.ab-sub .tg-page,.ab-sub .service-page,.ab-sub .legal-page{
+  position:relative;margin:12px 12px 12px;border-radius:var(--r-p);overflow:clip;isolation:isolate;
+  padding:28px max(40px,calc((100% - 1200px)/2)) 88px;
+  background:radial-gradient(60% 40% at 50% 0%,#E4DBFF,transparent 70%),radial-gradient(40% 30% at 100% 100%,#EAF8C4,transparent 70%),#F7F5FF;
+  max-width:none}
+.ab-sub .tg-crumbs,.ab-sub .service-page>nav{font-size:13px;color:var(--ink-muted);margin-bottom:20px}
+.ab-sub .tg-crumbs a,.ab-sub .service-page>nav a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+/* первый экран — тёмная карточка со свечением */
+.ab-sub .tg-hero,.ab-sub .service-hero,.ab-sub .legal-hero{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:28px;color:var(--text);
+  padding:64px 56px;margin:0 0 8px;
+  background:radial-gradient(70% 70% at 50% 120%,#E9E2FF 0%,#9B7DFF 26%,#5B3BE6 46%,rgba(60,35,170,.4) 62%,transparent 78%),radial-gradient(40% 50% at 90% 0%,rgba(124,92,255,.3),transparent 70%),#0E0B18}
+.ab-sub .tg-hero h1,.ab-sub .service-hero h1,.ab-sub .legal-hero h1{color:#fff;font-family:var(--f);font-weight:700;letter-spacing:-.035em}
+.ab-sub .tg-page h1 span{background:linear-gradient(100deg,#B7A4FF,#8E6DFF 45%,#D9F98E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-sub .tg-lead,.ab-sub .service-lead,.ab-sub .legal-hero p{color:#CFC8E2}
+.ab-sub .tg-eyebrow,.ab-sub .service-kicker,.ab-sub .legal-kicker{color:var(--violet-soft);letter-spacing:.12em}
+.ab-sub main .tg-eyebrow{color:var(--violet)}
+.ab-sub .tg-hero .tg-eyebrow,.ab-sub .tg-cost .tg-eyebrow,.ab-sub .tg-contact .tg-eyebrow{color:var(--violet-soft)}
+.ab-sub .tg-facts li,.ab-sub .service-facts li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:#fff;backdrop-filter:blur(8px)}
+.ab-sub .tg-facts span,.ab-sub .service-facts span{color:#CFC8E2}
+.ab-sub .tg-hero .tg-text-link,.ab-sub .service-actions a:not(.btn){color:#fff}
+.ab-sub .tg-hero-showcase{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.ab-sub .tg-showcase-heading span:first-child{color:var(--lime)}
+
+/* кнопки */
+.ab-sub .btn-accent{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;background:var(--violet);color:#fff;font:700 15px/1.1 var(--f);text-decoration:none;box-shadow:0 10px 26px rgba(124,92,255,.3);transition:background .2s}
+.ab-sub .btn-accent:hover{background:var(--violet-2)}
+.ab-sub .tg-hero .btn-accent,.ab-sub .service-hero .btn-accent,.ab-sub .tg-cost .btn-accent,.ab-sub .tg-contact .btn-accent,.ab-sub .service-contact .btn-accent{background:#fff;color:var(--ink);box-shadow:none}
+.ab-sub .tg-hero .btn-accent:hover,.ab-sub .service-hero .btn-accent:hover,.ab-sub .tg-cost .btn-accent:hover,.ab-sub .tg-contact .btn-accent:hover,.ab-sub .service-contact .btn-accent:hover{background:var(--lav)}
+
+/* липкая навигация по разделам — под шапкой */
+.ab-sub .tg-anchors{top:84px;background:rgba(247,245,255,.88);backdrop-filter:blur(12px);border-color:rgba(20,15,36,.1);border-radius:14px;padding:16px 20px;margin-top:20px}
+.ab-sub .tg-anchors a:hover{color:var(--violet)}
+.ab-sub .tg-section,.ab-sub .service-page section{scroll-margin-top:150px}
+
+/* заголовки и текст */
+.ab-sub main h2{font-family:var(--f);font-weight:700;letter-spacing:-.03em;color:inherit}
+.ab-sub main h3{font-family:var(--f)}
+.ab-sub .tg-section-intro,.ab-sub .tg-task p,.ab-sub .tg-project-lead,.ab-sub .tg-format p:not(.tg-project-tag),.ab-sub .tg-process p,.ab-sub .tg-faq details p,.ab-sub .service-note,.ab-sub .service-card-term,.ab-sub .service-three ul,.ab-sub .service-fit,.ab-sub .tg-fit{color:var(--ink-muted)}
+
+/* акценты: зелёные метки → фиолетовые */
+.ab-sub .tg-card-number,.ab-sub .tg-project-tag,.ab-sub .tg-flow span,.ab-sub .tg-process li>span,.ab-sub .tg-screens figcaption span,.ab-sub .service-case-label,.ab-sub .tg-hero-points li:before{color:var(--violet)}
+.ab-sub .tg-list li::before,.ab-sub .tg-list li::marker{color:var(--violet)}
+.ab-sub .tg-flow li,.ab-sub .tg-integrations article,.ab-sub .tg-process li,.ab-sub .tg-project{border-color:rgba(124,92,255,.3)}
+
+/* карточки — белые, мягкая тень */
+.ab-sub .tg-task,.ab-sub .tg-format,.ab-sub .service-grid article,.ab-sub .service-cases article,.ab-sub .tg-related .tg-card,.ab-sub .service-three>div{
+  background:rgba(255,255,255,.8);border:1px solid rgba(20,15,36,.08);border-radius:20px;box-shadow:0 20px 40px -26px rgba(60,40,140,.35)}
+.ab-sub .service-three>div{padding:24px}
+.ab-sub .tg-task .tg-fit,.ab-sub .service-fit{border-top-color:rgba(20,15,36,.08)}
+.ab-sub .service-card-price{color:var(--violet)}
+.ab-sub .tg-scope,.ab-sub .tg-handover,.ab-sub .service-example{background:rgba(255,255,255,.55);border:1px solid rgba(20,15,36,.08);border-radius:24px}
+.ab-sub .service-example{padding:32px;margin-top:56px}
+.ab-sub .tg-screens{background:linear-gradient(160deg,#EDE7FF,#F8F5FF);border-radius:24px}
+.ab-sub .tg-project-home .tg-screens{background:linear-gradient(160deg,#E7F6D3,#F8F5FF)}
+
+/* тёмные блоки: стоимость, контакт, чат */
+.ab-sub .tg-cost,.ab-sub .tg-contact,.ab-sub .service-contact{position:relative;isolation:isolate;overflow:hidden;color:var(--text);border-radius:28px;
+  background:radial-gradient(80% 70% at 50% 125%,#D9CEFF 0%,#8A6BFF 26%,#4D2FD0 48%,rgba(40,25,120,.4) 66%,transparent 82%),#0E0B18}
+.ab-sub .service-contact{padding:42px;margin-top:56px}
+.ab-sub .tg-cost .tg-section-intro,.ab-sub .tg-contact>p:not(.tg-eyebrow),.ab-sub .service-contact p{color:#CFC8E2}
+.ab-sub .tg-estimate-grid article{background:rgba(22,17,40,.7);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.ab-sub .tg-estimate-grid p,.ab-sub .tg-estimate-grid .tg-term{color:#CFC8E2}
+.ab-sub .tg-estimate-grid .tg-price,.ab-sub .tg-estimate-grid article>span{color:var(--lime)}
+.ab-sub .tg-contact .tg-text-link,.ab-sub .service-contact a:not(.btn){color:#fff}
+.ab-sub .tg-chat{background:radial-gradient(90% 60% at 50% 120%,rgba(124,92,255,.5),transparent 70%),#0E0B18;border:1px solid rgba(124,92,255,.25)}
+.ab-sub .tg-msg-bot{background:#211A38}
+.ab-sub .tg-msg-user{background:var(--violet);color:#fff}
+.ab-sub .tg-btns span{border-color:rgba(201,187,255,.35);color:#DCD5F0}
+.ab-sub .tg-author-mark{background:#0E0B18}
+
+/* FAQ и прочее */
+.ab-sub .tg-faq details,.ab-sub .service-page details{border-bottom-color:rgba(20,15,36,.12)}
+.ab-sub .tg-faq summary,.ab-sub .service-page summary{font-family:var(--f)}
+.ab-sub .tg-faq summary:hover,.ab-sub .service-page summary:hover{color:var(--violet)}
+.ab-sub .tg-related a,.ab-sub .service-related a{color:var(--ink)}
+.ab-sub .tg-related a:hover,.ab-sub .service-related a:hover{color:var(--violet)}
+.ab-sub .tg-related .tg-card{display:block;padding:28px;text-decoration:none}
+.ab-sub .tg-related .tg-card span{color:var(--violet);font-weight:700}
+.ab-sub .tg-skip{position:absolute;left:-999px}
+.ab-sub .tg-skip:focus{left:12px;top:12px;z-index:60;background:var(--lime);color:#111;padding:10px 14px;border-radius:8px}
+
+/* документы */
+.ab-sub .legal-page{padding-top:12px}
+.ab-sub .legal-hero{padding:56px}
+.ab-sub .legal-hero .wrap,.ab-sub .legal-grid.wrap{padding:0}
+.ab-sub .legal-kicker{margin-top:0}
+.ab-sub .legal-body{color:var(--ink)}
+.ab-sub .legal-body p,.ab-sub .legal-body li{color:var(--ink-muted)}
+.ab-sub .legal-sidebar a{color:var(--violet);font-weight:600}
+.ab-sub .draft-warning{border-radius:16px}
+
+@media (max-width:760px){
+  .ab-sub .tg-page,.ab-sub .service-page,.ab-sub .legal-page{margin:6px;border-radius:26px;padding:18px 14px 56px}
+  .ab-sub .tg-hero,.ab-sub .service-hero,.ab-sub .legal-hero{padding:36px 22px;border-radius:22px}
+  .ab-sub .tg-anchors{top:72px;padding:12px 14px}
+  .ab-sub .tg-cost,.ab-sub .tg-contact,.ab-sub .service-contact{padding:28px 20px}
+  .ab-sub .service-example{padding:22px}
+}
+.ab-sub .tg-lead{color:var(--ink-muted)}
+.ab-sub .tg-hero .tg-lead{color:#CFC8E2}
+.ab-sub .tg-section .tg-related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ab-sub .tg-related .tg-card h2{font-size:24px;margin-bottom:12px}
+.ab-sub .tg-related .tg-card strong{color:var(--violet);font-size:18px}
+@media (max-width:900px){.ab-sub .tg-section .tg-related{grid-template-columns:1fr}}

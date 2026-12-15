@@ -20,6 +20,13 @@
     status.classList.toggle('is-ready',state==='success');
   }
 
+  // Согласие — галочкой (старая форма) или скрытым полем: «отправляя форму, вы соглашаетесь».
+  function consentValue(){
+    const field=form.querySelector('[name="consent"]');
+    if(!field)return false;
+    return field.type==='checkbox'?field.checked===true:String(field.value||'').trim();
+  }
+
   function currentFields(){
     const data=new FormData(form);
     const query=new URLSearchParams(location.search);
@@ -27,7 +34,7 @@
     return {
       id:form.dataset.requestId || (window.crypto?.randomUUID?window.crypto.randomUUID():''),
       name:text('name'),contact:text('contact'),service:text('service'),details:text('details'),
-      consent:form.querySelector('[name="consent"]')?.checked===true,
+      consent:consentValue(),
       company_site:text('company_site'),
       source:text('source'),landing:location.pathname,
       referrer:document.referrer.slice(0,500),

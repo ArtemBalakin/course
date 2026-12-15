@@ -1,5 +1,6 @@
 // Генерирует хаб-страницы /services/, /kk/services/, /en/services/
 import fs from 'node:fs';
+import { siteHeader, siteFooter, chromeCss, chromeJs } from './lib/chrome.mjs';
 const L = {
   ru: { base:'', lang:'ru', loc:'ru_RU', home:'Главная', h1:'Услуги студии AB/digital', title:'Услуги: Telegram-боты, Mini Apps и сайты | AB/digital',
     desc:'Разработка Telegram-ботов от 70 000 ₸, Telegram Mini Apps от 500 000 ₸ и сайтов от 250 000 ₸ в Алматы и по всему Казахстану.',
@@ -19,13 +20,13 @@ for (const [k,t] of Object.entries(L)) {
   const url = `https://ab-digital.kz${t.base}/services/`;
   const cards = t.items.map(([s,n,p,d])=>`<a class="tg-card" href="${t.base}/services/${s}/"><h2>${n}</h2><p><strong>${p}</strong></p><p>${d}</p><span>${t.more} →</span></a>`).join('');
   const sw = ['ru','kk','en'].map(x=>`<a href="${L[x].base}/services/" hreflang="${x}" lang="${x}"${x===k?' aria-current="page"':''}>${{ru:'RU',kk:'ҚАЗ',en:'EN'}[x]}</a>`).join('');
-  const html = `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1b26"><title>${t.title}</title><meta name="description" content="${t.desc}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${url}">${hre}<meta property="og:type" content="website"><meta property="og:site_name" content="AB/digital"><meta property="og:locale" content="${t.loc}"><meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://ab-digital.kz/assets/og-image.png"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/telegram-bots.css?v=20261105-iphone"><script src="/assets/analytics.js" defer></script></head><body>
-<header class="topbar"><a class="brand" href="${t.base}/">AB/digital</a><nav class="lang-switch" aria-label="${t.langnav}">${sw}</nav><a class="top-contact" href="https://t.me/ArtemBalakin" target="_blank" rel="noopener noreferrer">${t.contact}</a></header>
+  const html = `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1b26"><title>${t.title}</title><meta name="description" content="${t.desc}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${url}">${hre}<meta property="og:type" content="website"><meta property="og:site_name" content="AB/digital"><meta property="og:locale" content="${t.loc}"><meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://ab-digital.kz/assets/og-image.png"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/telegram-bots.css?v=20261105-iphone">${chromeCss}${k==='kk'?'<link rel="stylesheet" href="/assets/sabina-kk-font.css?v=20261035">':''}<script src="/assets/analytics.js" defer></script></head><body class="ab-sub">
+${siteHeader(k, x => `${L[x].base}/services/`)}
 <main class="tg-page wrap" id="main">
 <nav class="tg-crumbs" aria-label="${t.home}"><a href="${t.base}/">${t.home}</a><span aria-hidden="true"> / </span><span aria-current="page">${t.h1}</span></nav>
 <section class="tg-section"><h1>${t.h1}</h1><p class="tg-lead">${t.lead}</p><div class="tg-related">${cards}</div></section>
 </main>
-<footer class="footer"><a href="${t.base}/">AB/digital</a> · <a href="mailto:admin@ab-digital.kz">admin@ab-digital.kz</a> · <a href="/legal/privacy/">${t.priv}</a></footer>
+${siteFooter(k)}${chromeJs}
 </body></html>
 `;
   fs.writeFileSync(`site${t.base}/services/index.html`, html);

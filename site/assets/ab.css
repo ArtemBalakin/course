@@ -1,0 +1,107 @@
+/* AB/digital — общий стиль всех страниц: токены, шапка, кнопки, панели, подвал. */
+:root{
+  --page:#07050C;        /* фон между панелями */
+  --bg:#0E0B18;          /* тёмная панель */
+  --bg-2:#161227;        /* карточки */
+  --line:rgba(255,255,255,.1);
+  --text:#F5F2FB;
+  --muted:#ABA3C2;
+  --ink:#140F24;         /* текст на светлых панелях */
+  --ink-muted:#565072;
+  --violet:#7C5CFF;
+  --violet-2:#5B3DF0;
+  --violet-soft:#C9BBFF;
+  --lav:#EEE9FF;
+  --lime:#C9F45B;
+  --sky:#5EB8FF; --amber:#FFB86B; --mint:#5BE0B3;
+  --r-m:20px; --r-l:28px; --r-p:36px;
+  --f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:320px;background:var(--page);color:var(--text);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+svg{width:1em;height:1em;flex:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+::selection{background:var(--violet);color:#fff}
+.skip{position:absolute;left:-999px;top:12px;z-index:50;background:var(--lime);color:#111;padding:10px 14px;border-radius:8px;font-weight:700}
+.skip:focus{left:12px}
+
+/* panels: страница собрана из скруглённых панелей, как в референсе */
+.panel{position:relative;margin:0 12px 12px;border-radius:var(--r-p);overflow:hidden;isolation:isolate}
+section{scroll-margin-top:84px}
+
+/* buttons: простые — белая и контурная */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;border:1px solid transparent;font:700 16px/1 var(--f);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--lav);box-shadow:0 10px 30px rgba(124,92,255,.35)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:rgba(201,187,255,.55);color:var(--text)}
+.btn-ghost:hover{background:rgba(124,92,255,.18);border-color:var(--violet-soft)}
+.btn-sm{min-height:42px;padding:0 18px;font-size:14px;border-radius:10px}
+.btn-wide{width:100%}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:13px;font-weight:600;color:#DCD5F0;letter-spacing:.01em}
+.pill-dark{border-color:rgba(20,15,36,.25);background:rgba(255,255,255,.6);color:var(--ink)}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;padding:10px 12px 0;pointer-events:none}
+.top-in{pointer-events:auto;display:flex;align-items:center;gap:40px;height:64px;max-width:1240px;margin:0 auto;padding:0 14px 0 22px;border-radius:18px;background:rgba(14,11,24,.72);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--violet);display:grid;place-items:center;font-size:21px;line-height:1;color:#fff}
+.logo-mark i{font-style:normal;color:var(--lime)}
+.nav{display:flex;gap:30px;flex:1;justify-content:center;font-size:15px;font-weight:600}
+.nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav a:hover{color:var(--text)}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:none;color:var(--text);flex-direction:column;justify-content:center;align-items:center;gap:7px;cursor:pointer}
+.menu-btn span{width:22px;height:2px;background:currentColor;transition:transform .2s}
+.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(4.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+.m-nav{pointer-events:auto;display:grid;margin-top:8px;padding:8px 20px 20px;border-radius:18px;background:rgba(14,11,24,.95);border:1px solid var(--line)}
+.m-nav[hidden]{display:none}
+.m-nav a{padding:14px 0;text-decoration:none;font-weight:600;font-size:18px;border-bottom:1px solid var(--line)}
+/* footer: светлая панель */
+.foot{padding:36px 0;background:#F7F5FF;color:var(--ink)}
+.foot-in{max-width:1240px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.foot p{margin:0;color:var(--ink-muted);font-size:14px;flex:1}
+.foot nav{display:flex;gap:24px;font-size:14px}
+.foot nav a{color:var(--ink-muted);text-decoration:none}
+.foot nav a:hover{color:var(--ink)}
+
+/* language switch in header */
+.lang-switch{display:flex;gap:2px;padding:3px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12px;font-weight:700;margin:0}
+.lang-switch a{padding:6px 8px;border-radius:7px;color:var(--muted);text-decoration:none;line-height:1}
+.lang-switch a:hover{color:var(--text)}
+.lang-switch a[aria-current="page"]{background:var(--violet);color:#fff}
+.top-in .btn{margin:0}
+.m-nav .lang-switch{margin-top:16px;align-self:flex-start;justify-self:start}
+
+@media (max-width:1000px){
+  .nav,.top-cta{display:none}
+  .menu-btn{display:flex;margin-left:auto}
+  .top-in{gap:16px}
+}
+@media (max-width:760px){
+  .panel{margin:0 6px 6px;border-radius:26px}
+  .top{padding:8px 8px 0}
+  .top-in{height:58px;padding:0 6px 0 16px}
+  .foot-in{flex-direction:column;align-items:flex-start;gap:16px;padding:0 18px}
+}
+@media (max-width:420px){.top-in .lang-switch{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.nav a{white-space:nowrap}
+@media (max-width:1180px){
+  .nav,.top-cta{display:none}
+  .menu-btn{display:flex;margin-left:auto}
+  .top-in{gap:16px}
+  .top-in .lang-switch{margin-left:auto}
+  .top-in .lang-switch+.menu-btn{margin-left:0}
+}
+.foot p a{color:inherit;text-decoration:none}
+.foot p a:hover{color:var(--ink)}
+.foot .logo{color:var(--ink)}
+.top{color:var(--text)}
+.ab-sub .top-in{background:rgba(14,11,24,.86)}
